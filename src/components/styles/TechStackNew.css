@@ -1,83 +1,31 @@
+/* Outils utilises : categories en grille (ordinateur), lignes defilantes
+   (telephone). */
 .techstack-new {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 120px 0 100px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(194, 164, 255, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(127, 64, 255, 0.1) 0%, transparent 45%),
+    var(--backgroundColor);
   overflow: hidden;
-  padding: 80px 0;
 }
 
-/* Video Background */
-.techstack-video-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.techstack-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Dark Overlay */
-.techstack-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-/* Top gradient fade - blends with Work section above */
-.techstack-video-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  background: linear-gradient(to bottom, #0b080c 0%, transparent 100%);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Bottom gradient fade - blends with Contact section below */
-.techstack-video-container::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  background: linear-gradient(to top, #0b080c 0%, transparent 100%);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Content */
 .techstack-content {
   position: relative;
-  z-index: 2;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
+  box-sizing: border-box;
 }
 
 .techstack-content h2 {
-  font-size: 70px;
+  font-size: 64px;
+  line-height: 1.1;
   text-align: center;
   font-weight: 400;
-  text-transform: uppercase;
-  margin-bottom: 50px;
+  margin: 0 0 16px;
   background: linear-gradient(180deg, #ffffff 0%, #c2a4ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
@@ -85,158 +33,141 @@
   color: transparent;
 }
 
-/* Pyramid Container */
-.techstack-pyramid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+.techstack-intro {
+  text-align: center;
+  margin: 0 auto 56px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #cfc6d8;
 }
 
-/* Each Row */
+.techstack-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px 24px;
+}
+
+.techstack-group h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
 .techstack-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  justify-content: center;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* Tech Item */
+.techstack-row:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
 .techstack-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 55px;
-  height: 68px;
-  padding: 8px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  gap: 6px;
+  width: 78px;
+  min-height: 78px;
+  padding: 10px 4px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.3s ease;
-  text-decoration: none;
-  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .techstack-item:hover {
-  transform: translateY(-6px) scale(1.08);
   background: rgba(194, 164, 255, 0.1);
-  border-color: var(--accentColor, #c2a4ff);
-  box-shadow: 0 8px 30px rgba(194, 164, 255, 0.25);
+  border-color: rgba(194, 164, 255, 0.6);
 }
 
 .techstack-item img {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
-  filter: grayscale(100%) contrast(1.2) brightness(1.5);
-  opacity: 0.85;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.techstack-item:hover img {
-  filter: none;
-  opacity: 1;
 }
 
 .techstack-item span {
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #e4dde9;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 50px;
-}
-
-.techstack-item:hover span {
-  color: #fff;
-}
-
-/* Responsive */
-@media screen and (max-width: 1200px) {
-  .techstack-content {
-    max-width: 950px;
-  }
-
-  .techstack-item {
-    width: 50px;
-    height: 62px;
-  }
-
-  .techstack-item img {
-    width: 26px;
-    height: 26px;
-  }
-
-  .techstack-item span {
-    font-size: 8px;
-    max-width: 45px;
-  }
+  word-break: break-word;
 }
 
 @media screen and (max-width: 900px) {
   .techstack-content h2 {
-    font-size: 50px;
-    margin-bottom: 35px;
-  }
-
-  .techstack-pyramid {
-    gap: 8px;
-  }
-
-  .techstack-row {
-    gap: 8px;
-  }
-
-  .techstack-item {
-    width: 45px;
-    height: 56px;
-    padding: 6px;
-  }
-
-  .techstack-item img {
-    width: 22px;
-    height: 22px;
-  }
-
-  .techstack-item span {
-    font-size: 7px;
-    max-width: 42px;
+    font-size: 44px;
   }
 }
 
+/* Telephone : une ligne defilante par categorie, icones plus grandes et
+   nom en dessous. */
 @media screen and (max-width: 600px) {
-  .techstack-content h2 {
-    font-size: 36px;
+  .techstack-new {
+    padding: 80px 0 60px;
   }
 
-  .techstack-pyramid {
-    gap: 6px;
+  .techstack-content {
+    padding: 0;
+  }
+
+  .techstack-content h2,
+  .techstack-intro,
+  .techstack-group h3 {
+    padding: 0 20px;
+  }
+
+  .techstack-intro {
+    margin-bottom: 36px;
+  }
+
+  .techstack-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
   }
 
   .techstack-row {
-    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    padding: 2px 20px 8px;
+    gap: 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .techstack-row::-webkit-scrollbar {
+    display: none;
   }
 
   .techstack-item {
-    width: 40px;
-    height: 50px;
-    padding: 5px;
-    border-radius: 8px;
+    flex: 0 0 auto;
+    width: 88px;
+    min-height: 92px;
+    scroll-snap-align: start;
   }
 
   .techstack-item img {
-    width: 20px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
   }
 
   .techstack-item span {
-    font-size: 6px;
-    max-width: 38px;
-    margin-top: 3px;
+    font-size: 13px;
   }
 }
