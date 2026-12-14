@@ -79,8 +79,12 @@ export function initialFX() {
   var landingText4 = new TextSplitter(".landing-h2-1", TextProps);
   var landingText5 = new TextSplitter(".landing-h2-2", TextProps);
 
-  LoopText(landingText2, landingText3);
-  LoopText(landingText4, landingText5);
+  // Boucle decorative des accroches : ordinateur uniquement (sur telephone,
+  // les lettres sortaient de leur ligne et se chevauchaient).
+  if (window.innerWidth > 1024) {
+    LoopText(landingText2, landingText3);
+    LoopText(landingText4, landingText5);
+  }
 }
 
 function LoopText(Text1: TextSplitter, Text2: TextSplitter) {

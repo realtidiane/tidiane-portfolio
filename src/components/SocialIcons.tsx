@@ -59,17 +59,33 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href={config.contact.github} target="_blank" rel="noopener noreferrer">
+          <a
+            href={config.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Tidiane SY"
+          >
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer">
+          <a
+            href={config.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Tidiane SY"
+          >
             <FaLinkedinIn />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="/CV_Cheikh_Ahmed_Tidiane_SY.pdf" target="_blank" rel="noopener noreferrer">
+      <a
+        className="resume-button"
+        href={config.cv}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ouvrir le CV (PDF)"
+      >
         <HoverLinks text="CV" />
         <span>
           <TbNotes />

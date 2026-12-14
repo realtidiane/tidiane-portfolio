@@ -110,6 +110,9 @@ body {
   width: 100%;
   margin: auto;
   position: relative;
+  /* Rien ne doit deborder a droite : sur telephone, un debordement elargit
+     la zone d'affichage et decale les elements fixes (menu, bouton du chat). */
+  overflow-x: clip;
 }
 
 .container1 {

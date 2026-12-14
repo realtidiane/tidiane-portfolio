@@ -56,7 +56,7 @@
   font-size: 15px;
   line-height: 15px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: #a39cab;
   cursor: pointer;
   transition: 0.5s;
   transform-origin: left bottom;
@@ -90,8 +90,16 @@ div.resume-button span {
     font-size: 28px;
   }
 }
+/* Telephone : le CV est accessible par le bouton du premier ecran ; le
+   petit lien vertical gênerait le bouton du chat. */
+@media only screen and (max-width: 767px) {
+  .resume-button {
+    display: none;
+  }
+}
 @media only screen and (min-width: 768px) {
   .resume-button {
+    bottom: 110px;
     transform: none;
     font-size: 20px;
     line-height: 20px;

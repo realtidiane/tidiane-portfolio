@@ -5,6 +5,7 @@ export const config = {
         title: "Administrateur Sécurité & Réseaux · Développeur Fullstack",
         description: "Technicien supérieur en cybersécurité et développeur fullstack. Je couvre toute la chaîne : réseaux et télécoms, systèmes, virtualisation, sécurité offensive et défensive, audit de conformité et développement fullstack."
     },
+    cv: "/CV_Cheikh_Ahmed_Tidiane_SY.pdf",
     social: {
         github: "realtidiane",
         email: "tidianepro.sn@gmail.com",
