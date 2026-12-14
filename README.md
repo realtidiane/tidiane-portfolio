@@ -1,178 +1,113 @@
-# Portfolio - Cheikh Ahmed Tidiane SY
+# Tidiane SY — Cybersécurité & Développement Fullstack
 
-> **Administrateur Sécurité & Réseaux · Développeur Fullstack**
-> Diplômé en cybersécurité (EC2LT, 2023-2026) et en développement d'applications (UNCHK - IDA, 2022-2026).
-> Diplômé en Licence Télécoms et Réseaux, option Cybersécurité (EC2LT, 2023-2026) - Licence IDA en cours (UNCHK, 2022-2026).
+Portfolio de Cheikh Ahmed Tidiane SY : avatar 3D, parcours, projets, rapports et chat IA.
+En ligne : <https://tidiane-portfolio.vercel.app>
 
-[![React](https://img.shields.io/badge/React-18.3-blue?logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue?logo=typescript)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-5.4-purple?logo=vite)](https://vitejs.dev)
-[![Three.js](https://img.shields.io/badge/Three.js-r168-black?logo=three.js)](https://threejs.org)
+React 18 · TypeScript · Vite 5 · Three.js · GSAP · fonction serveur Vercel (Gemini).
 
 ---
 
-## 🚀 Stack Technique
-
-| Catégorie | Technologies |
-|-----------|--------------|
-| **Frontend** | React 18, TypeScript, Vite 5, React Router 7 |
-| **3D / WebGL** | Three.js (r168), @react-three/fiber, @react-three/drei, @react-three/postprocessing |
-| **Animation** | GSAP 3 + ScrollTrigger, Lenis (smooth scroll), react-fast-marquee |
-| **Cybersécurité** | Kali Linux, Nmap, Metasploit, Burp Suite, BloodHound, Wazuh, YARA, Volatility, IDS/IPS, VPN, TLS, WAF |
-| **Reverse Engineering** | Ghidra, IDA Pro, Frida |
-| **Backend / Infra** | Node.js, FastAPI, PostgreSQL, MySQL, MongoDB, Docker, Ansible, Proxmox, Ceph, OpenStack |
-| **Build** | Vite 5, TypeScript 5, ESLint 9 |
-
----
-
-## ✨ Fonctionnalités
-
-- **Hero 3D** : Modèle de personnage GLTF chiffré (Three.js / R3F), suivi du curseur, caméra qui réagit au scroll
-- **Section Mon Travail** : timeline horizontale épinglée (GSAP ScrollTrigger) avec les projets, leurs captures et leurs technologies
-- **Page Tous les travaux** : grille complète des projets sur `/myworks`
-- **Chat portfolio** : assistant conversationnel alimenté par **Gemini** (`/play`), répondant en première persona
-- **Échecs** : moteur chess.js + moteur WASM RedxChess, historique de coups et interface chess.com-like
-- **Timeline d'expérience** : parcours RTN, EC2LT, UNCHK - IDA avec missions et stack détaillée
-- **Écran de chargement** : logo, jeu de/reactif et barre de progression avant l'entrée dans la scène
-- **Stack technique** : pyramide d'icônes devicon (12 → 10 → 8 → 6 → 4 → 2) sur fond vidéo
-- **Curseur custom** : point violet qui suit la souris, remplacé au survol des liens
-- **Contact** : téléchargement du CV et formulaire `mailto:`
-- **Responsive** : mobile-first, la timeline se désépingle sous 768px
-
----
-
-## 📦 Installation
+## Démarrer
 
 ```bash
-# Prérequis : Node.js 20+
 npm install
+npm run dev       # développement (http://localhost:5173)
+npm run build     # vérification TypeScript + build dans dist/
+npm run preview   # aperçu du build
+npm run lint
 ```
+
+Le chat IA passe par la fonction serveur `api/chat.js`, qui n'est pas servie par `npm run dev`.
+Pour le tester en local : `npx vercel dev` (avec `GEMINI_API_KEY` dans `.env`).
 
 ---
 
-## 🛠️ Développement
+## Où modifier quoi
 
-```bash
-npm run dev       # Serveur de développement (HMR, accessible sur le réseau)
-npm run build     # Type-check (tsc -b) + build production dans /dist
-npm run preview   # Aperçu du build
-npm run lint      # ESLint
-```
+| Je veux changer… | Fichier |
+|---|---|
+| Textes : à propos, parcours, « Ce que je fais », contact | `src/config.ts` |
+| Les projets (cartes, pages `/projets/<slug>`) | `src/data/projects.ts` |
+| Les rapports (section « Rapports ») | `src/data/reports.ts` |
+| Les outils (section « Outils utilisés ») | `src/data/tools.ts` |
+| Ce que le chat sait de moi (prompt) | `api/chat.js` (`SYSTEM_PROMPT`) |
+| Le CV | `public/CV_Cheikh_Ahmed_Tidiane_SY.pdf` |
 
-Le chat IA requiert une clé API **Gemini** ([AI Studio](https://aistudio.google.com/apikey)). Copiez le fichier d'exemple :
+### Ajouter un projet
 
-```bash
-cp .env.example .env
-```
+1. Ajouter un objet dans `src/data/projects.ts` (copier un projet existant).
+2. Déposer les captures réelles dans `public/projets/<slug>/` (WebP conseillé, 1600 px de large maximum) et les référencer dans `captures`.
+3. Remplir `liens` : un lien vide n'affiche pas de bouton, donc jamais de lien mort.
 
-Deux modes de fonctionnement :
-
-| Hébergement | Variable | La clé reste cachée ? |
-|---|---|---|
-| Avec serverless function (Vercel, Netlify, Cloudflare Workers) | `GEMINI_API_KEY` | **Oui** - lue côté serveur par `api/chat.js` |
-| Statique pur (GitHub Pages) | `VITE_GEMINI_API_KEY` | **Non** - la clé est incluse dans le bundle JS |
-
-Le client (`src/services/gemini.ts`) essaie d'abord le proxy `/api/chat`, et bascule automatiquement sur l'appel direct si le proxy n'est pas déployé.
-
-> ⚠️ Sur un hébergement statique, `VITE_GEMINI_API_KEY` est visible dans le JavaScript du navigateur. Restreignez la clé par domaine (AI Studio → *API keys → Restrict key*) ou préférez un hébergement serverless.
-
-Le modèle par défaut est `gemini-3.5-flash`, modifiable via `GEMINI_MODEL` ou `VITE_GEMINI_MODEL`.
-Le free tier Gemini limite à **20 requêtes/jour** la famille `gemini-3.5/3.6-flash`. Le proxy bascule donc automatiquement sur `gemini-3.5-flash-lite` (quota distinct) quand Gemini refuse pour quota — voir `GEMINI_FALLBACK_MODEL`.
+Les informations manquantes s'écrivent `todo("projet", "champ", "ce qu'il faut fournir")` : elles n'apparaissent pas en ligne, mais `npm run dev` les liste dans un encadré « À compléter » sur la page du projet. Pour tout retrouver : chercher `todo(` dans `src/data/projects.ts`.
 
 ---
 
-## 🏗️ Architecture
+## Rapports (Google Drive / Google Docs)
 
-```
-src/
-├── main.tsx                  # Point d'entrée
-├── App.tsx                   # Routes (/, /myworks, /play)
-├── config.ts                 # Contenu : profil, expériences, projets, contact, compétences
-├── index.css                 # Variables globales et thème
-├── components/
-│   ├── Landing.tsx           # Hero 3D + avatar
-│   ├── Loading.tsx           # Écran de chargement
-│   ├── MainContainer.tsx     # Assemblage des sections
-│   ├── Navbar.tsx            # Navigation + scroll Lenis
-│   ├── Career.tsx            # Timeline d'expérience
-│   ├── WhatIDo.tsx           # Domaines d'expertise
-│   ├── TechStackNew.tsx      # Pyramide d'icônes
-│   ├── SocialIcons.tsx       # Liens sociaux
-│   ├── Contact.tsx           # CV + contact
-│   ├── Cursor.tsx            # Curseur custom
-│   ├── Work.tsx              # Timeline Mon Travail (épinglée)
-│   ├── WorkImage.tsx         # Image de projet + halo
-│   ├── HoverLinks.tsx        # Animation de survol
-│   └── Character/            # Scène 3D, modèle chiffré, lighting, souris
-├── pages/
-│   ├── MyWorks.tsx           # Tous les travaux
-│   └── Play.tsx              # Échecs + chat IA
-├── context/LoadingProvider.tsx
-├── utils/                    # Moteur d'échecs, splitter de texte
-└── styles/                   # CSS par composant
+Un rapport s'affiche à deux endroits : sur la page du projet (`liens.rapport` dans `projects.ts`) et dans la section « Rapports » de la page Projets (`src/data/reports.ts` : titre, type, date, lien). La section n'apparaît que s'il y a au moins un rapport.
 
-api/chat.js                   # Serverless function (proxy Gemini, garde la clé côté serveur)
-services/gemini.ts         # Client du chat : proxy serveur ou appel direct navigateur
-public/
-├── draco/                    # Décodeur Draco pour le modèle 3D
-├── models/                   # Modèle GLTF chiffré + environnement HDR
-├── images/                   # Captures des projets et avatar
-└── video/                    # Fond vidéo de la section Stack
-```
+### Méthode recommandée : le PDF dans le site
+
+1. Dans Google Docs : **Fichier → Télécharger → Document PDF**.
+2. Déposer le fichier dans `public/rapports/<nom>.pdf`.
+3. Mettre le lien `"/rapports/<nom>.pdf"`.
+
+Le PDF s'ouvre dans un nouvel onglet. Rien ne dépend de Google : le rapport reste disponible même si le partage Drive change.
+
+### Alternative : un lien Google Drive
+
+1. Dans Drive : **Partager → Accès général → Tous les utilisateurs disposant du lien → Lecteur**.
+2. Coller le lien tel quel (`…/view`, `…/edit` ou `open?id=…`).
+
+Sur la page du projet, le site affiche un aperçu intégré (le lien est converti automatiquement en `…/preview`) et un bouton « Ouvrir le rapport ». À utiliser si le rapport change souvent ; sinon, préférer le PDF.
+
+### ⚠️ Avant de publier un rapport
+
+Retirer, ou ne publier qu'une version anonymisée :
+
+- les noms de clients et d'organisations auditées ;
+- les adresses IP réelles, noms d'hôtes et plans d'adressage ;
+- les identifiants, mots de passe, clés et jetons (même expirés) ;
+- les données personnelles (noms, e-mails, téléphones) ;
+- les vulnérabilités non corrigées d'un système réel.
+
+Vérifier aussi les métadonnées du PDF (auteur, commentaires, historique) et les captures d'écran.
 
 ---
 
-## ⚙️ Points techniques notables
+## Chat IA (Gemini)
 
-### Modèle 3D chiffré
-`src/components/Character/` charge un `character.glb` chiffré (`character.enc`) déchiffré à l'exécution par `utils/decrypt.ts`. Le décodeur Draco est servi depuis `public/draco/`.
-
-### R3F
-- `useFrame` de `@react-three/fiber` (pas `drei`) pour les interpolations par frame
-- Les classes Three.js sont en minuscules dans le JSX (`<points>`, `<pointsMaterial>`) - sinon React lève `Class constructor cannot be invoked without 'new'`
-
-### GSAP
-- `ScrollTrigger` avec `pin: true` sur `.work-section` pour la timeline horizontale
-- Le pinning est désactivé sous 768px pour ne pas bloquer le scroll mobile
-
-### Contenu
-Tout le contenu textuel vit dans `src/config.ts` : profil, expériences, projets, contact, compétences. Les images de projet sont référencées en chemin absolu (`/images/...`).
+- La clé est lue **uniquement côté serveur** par `api/chat.js`, depuis les variables d'environnement Vercel. Le navigateur ne voit ni la clé ni le prompt.
+- À configurer dans Vercel : **Settings → Environment Variables → `GEMINI_API_KEY`**, puis redéployer.
+- Ne jamais créer de variable `VITE_*` pour une clé : Vite la copie dans le JavaScript envoyé au navigateur.
+- Limites : 20 messages d'historique, 1 500 caractères par message, appels d'un autre domaine refusés, 8 requêtes par minute et 60 par jour pour une même adresse IP (variables `CHAT_RATE_PER_MINUTE`, `CHAT_RATE_PER_DAY`).
+- La limite par IP est gardée en mémoire par instance de fonction : elle freine un abus ordinaire, sans être une garantie stricte. Pour une limite stricte, il faudrait un stockage partagé (par exemple Upstash Redis via la Marketplace Vercel).
+- Le quota gratuit Gemini est limité : la fonction bascule sur `GEMINI_FALLBACK_MODEL` (par défaut `gemini-3.5-flash-lite`) quand le modèle principal est épuisé.
 
 ---
 
-## 🌐 Déploiement
+## Avatar 3D
 
-Le build produit un dossier `dist/` statique.
-
-**Avec serverless function** (Vercel, Netlify, Cloudflare Workers) : le dossier `api/` est déployé comme une fonction et le chat IA utilise `GEMINI_API_KEY` côté serveur. Il faut également un `vercel.json` à la racine pour le fallback SPA (deep links `/play` et `/myworks`) :
-
-```json
-{
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
-}
-```
-
-**Hébergement statique pur** (GitHub Pages) : le reste du site fonctionne tel quel. Le chat IA ne répondra pas tant que `VITE_GEMINI_API_KEY` n'est pas défini au build - et dans ce cas la clé est exposed dans le bundle.
-
-```bash
-npm run build   # -> dist/
-```
+- Modèle chiffré `public/models/character.enc`, déchiffré à l'exécution (`src/components/Character/utils/decrypt.ts`), décodeur Draco dans `public/draco/`.
+- Affiché sur ordinateur, tablette et téléphone. Sur petit écran : résolution plafonnée, 30 images/s, carte d'environnement réduite (`char_enviorment_mobile.hdr`), rendu suspendu quand l'avatar est hors écran.
+- Sans WebGL, ou si le chargement échoue, une image fixe s'affiche : `public/images/avatar.webp`. Jamais de photo.
+- L'écran de chargement attend l'avatar, se termine aussitôt en cas d'échec, et au plus tard après 10 secondes.
 
 ---
 
-## 📄 Licence
+## Déploiement
 
-MIT - voir [LICENSE](LICENSE).
+Hébergé sur Vercel, relié au dépôt GitHub : chaque push sur `main` déploie la production, chaque autre branche crée un aperçu.
+`vercel.json` renvoie toutes les routes (sauf `/api/`) vers `index.html` pour que `/projets/<slug>` fonctionne en accès direct.
+
+Le dossier `deploy/` documente l'ancien hébergement sur VPS (tidiane.deadsec.tech, hors ligne) ; il n'est plus utilisé.
 
 ---
 
-## 👤 Auteur
+## Licence
 
-**Cheikh Ahmed Tidiane SY**  
-Administrateur Sécurité & Réseaux · Développeur Fullstack  
-Dakar, Sénégal
+MIT, voir [LICENSE](LICENSE).
 
-- 🌐 **Site** : [tidiane.deadsec.tech](https://tidiane.deadsec.tech)
-- 🐙 **GitHub** : [github.com/realtidiane](https://github.com/realtidiane)
-- 💼 **LinkedIn** : [linkedin.com/in/cheikh-tidiane-sy](https://www.linkedin.com/in/cheikh-tidiane-sy)
-- 📧 **Email** : tidianepro.sn@gmail.com
+**Cheikh Ahmed Tidiane SY**, Dakar
+[GitHub](https://github.com/realtidiane) · [LinkedIn](https://www.linkedin.com/in/cheikh-tidiane-sy) · tidianepro.sn@gmail.com
