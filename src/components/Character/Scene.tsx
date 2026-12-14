@@ -3,7 +3,7 @@ import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
 import { useLoading } from "../../context/LoadingProvider";
-import handleResize from "./utils/resizeUtils";
+import handleResize, { getCameraZoom } from "./utils/resizeUtils";
 import {
   handleMouseMove,
   handleTouchEnd,
@@ -12,14 +12,15 @@ import {
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
+import AvatarFallback from "./AvatarFallback";
 
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
   const hoverDivRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef(new THREE.Scene());
-  const { setLoading } = useLoading();
+  const { setLoading, avatarFailed, setAvatarFailed } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
+  const [, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
@@ -27,13 +28,32 @@ const Scene = () => {
       const aspect = container.width / container.height;
       const scene = sceneRef.current;
 
-      const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: window.devicePixelRatio < 2,
-        powerPreference: "high-performance",
-      });
+      // Sur telephone : resolution plafonnee et pas d'antialiasing, pour
+      // garder la scene fluide sans chauffer l'appareil.
+      const isSmallScreen = window.innerWidth <= 1024;
+      let renderer: THREE.WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: !isSmallScreen && window.devicePixelRatio < 2,
+          powerPreference: isSmallScreen ? "default" : "high-performance",
+        });
+      } catch (error) {
+        // WebGL present mais inutilisable : image fixe de l'avatar.
+        console.error("WebGL indisponible :", error);
+        setAvatarFailed(true);
+        return;
+      }
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, isSmallScreen ? 1.5 : 2)
+      );
+      const onContextLost = (event: Event) => {
+        event.preventDefault();
+        cancelAnimationFrame(frameId);
+        setAvatarFailed(true);
+      };
+      renderer.domElement.addEventListener("webglcontextlost", onContextLost);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -41,7 +61,7 @@ const Scene = () => {
       const camera = new THREE.PerspectiveCamera(14.5, aspect, 0.1, 1000);
       camera.position.z = 10;
       camera.position.set(0, 13.1, 24.7);
-      camera.zoom = 1.1;
+      camera.zoom = getCameraZoom(container.width, container.height);
       camera.updateProjectionMatrix();
 
       let headBone: THREE.Object3D | null = null;
@@ -53,6 +73,12 @@ const Scene = () => {
       const light = setLighting(scene);
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
+
+      const onResize = () => {
+        if (character3d) handleResize(renderer, camera, canvasDiv, character3d);
+      };
+      let character3d: THREE.Object3D | null = null;
+      let frameId = 0;
 
       loadCharacter().then((gltf) => {
         if (gltf) {
@@ -70,10 +96,16 @@ const Scene = () => {
               animations.startIntro();
             }, 2500);
           });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+          character3d = character;
+          window.addEventListener("resize", onResize);
         }
+      }).catch((error) => {
+        // Modele introuvable ou dechiffrement impossible : on n'attend pas,
+        // l'ecran de chargement se termine et l'image fixe prend le relais.
+        console.error("Chargement de l'avatar impossible :", error);
+        progress.clear();
+        cancelAnimationFrame(frameId);
+        setAvatarFailed(true);
       });
 
       let mouse = { x: 0, y: 0 },
@@ -99,16 +131,14 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
       const animate = () => {
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -129,11 +159,11 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        cancelAnimationFrame(frameId);
         scene.clear();
+        renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
         renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
+        window.removeEventListener("resize", onResize);
         if (canvasDiv.current) {
           canvasDiv.current.removeChild(renderer.domElement);
         }
@@ -145,6 +175,8 @@ const Scene = () => {
       };
     }
   }, []);
+
+  if (avatarFailed) return <AvatarFallback />;
 
   return (
     <>
@@ -159,3 +191,4 @@ const Scene = () => {
 };
 
 export default Scene;
+

@@ -10,14 +10,19 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  const done = percent >= 100;
+  useEffect(() => {
+    if (!done) return;
+    let inner: ReturnType<typeof setTimeout> | undefined;
+    const outer = setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
+      inner = setTimeout(() => setIsLoaded(true), 1000);
     }, 600);
-  }
+    return () => {
+      clearTimeout(outer);
+      if (inner) clearTimeout(inner);
+    };
+  }, [done]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -46,7 +51,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          Cheikh Ahmed Tidiane SY
+          Tidiane SY
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">
@@ -63,9 +68,9 @@ const Loading = ({ percent }: { percent: number }) => {
         <div className="loading-marquee">
           <Marquee>
             <span>&nbsp; Cybersécurité &nbsp;</span>{" "}
-            <span>&nbsp; Full-Stack Dev &nbsp;</span>
+            <span>&nbsp; Développement Fullstack &nbsp;</span>
             <span>&nbsp; Cybersécurité &nbsp;</span>{" "}
-            <span>&nbsp; Full-Stack Dev &nbsp;</span>
+            <span>&nbsp; Développement Fullstack &nbsp;</span>
           </Marquee>
         </div>
         <div
@@ -76,8 +81,8 @@ const Loading = ({ percent }: { percent: number }) => {
           <div className={`loading-button ${loaded && "loading-complete"}`}>
             <div className="loading-container">
               <div className="loading-content">
-                <div className="loading-content-in">
-                  Loading <span>{percent}%</span>
+                <div className="loading-content-in" role="status" aria-live="polite">
+                  Chargement <span>{percent}%</span>
                 </div>
               </div>
               <div className="loading-box"></div>

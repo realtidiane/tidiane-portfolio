@@ -1,17 +1,29 @@
 import {
   createContext,
   PropsWithChildren,
+  useCallback,
   useContext,
   useEffect,
   useState,
 } from "react";
 import Loading from "../components/Loading";
+import { hasWebGL } from "../utils/webgl";
 
 interface LoadingType {
   isLoading: boolean;
   setIsLoading: (state: boolean) => void;
   setLoading: (percent: number) => void;
+  /** La 3D a echoue : on affiche l'image fixe de l'avatar. */
+  avatarFailed: boolean;
+  setAvatarFailed: (failed: boolean) => void;
 }
+
+/**
+ * Duree maximale de l'ecran de chargement. Si l'avatar n'est pas pret a
+ * temps (reseau tres lent), on revele quand meme le site : l'avatar
+ * apparaitra des qu'il sera charge.
+ */
+const LOADING_MAX_MS = 10000;
 
 export const LoadingContext = createContext<LoadingType | null>(null);
 
@@ -50,18 +62,39 @@ const revealSite = (attempt = 0) => {
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
   const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 768) return false;
-    // Skip loading when returning to the home page in the same session
+    // Pas de 3D possible : rien a attendre, l'image fixe s'affiche tout de suite.
+    if (!hasWebGL()) return false;
+    // Pas d'ecran de chargement au retour sur l'accueil dans la meme session.
     return !siteRevealed;
   });
-  const [loading, setLoading] = useState(0);
+  const [loading, setLoadingRaw] = useState(0);
+  // Une fois a 100 %, la progression ne redescend plus (le compteur simule
+  // de la scene 3D peut continuer a tourner apres un echec ou le delai max).
+  const setLoading = useCallback(
+    (value: number) => setLoadingRaw((prev) => (prev >= 100 ? 100 : value)),
+    []
+  );
+  const [avatarFailed, setAvatarFailed] = useState(() => !hasWebGL());
 
   const value = {
     isLoading,
     setIsLoading,
     setLoading,
+    avatarFailed,
+    setAvatarFailed,
   };
+
+  // Echec de la 3D : on termine immediatement l'ecran de chargement.
+  useEffect(() => {
+    if (avatarFailed && isLoading) setLoading(100);
+  }, [avatarFailed, isLoading, setLoading]);
+
+  // Filet de securite : l'ecran de chargement ne bloque jamais le site.
+  useEffect(() => {
+    if (!isLoading) return;
+    const timer = setTimeout(() => setLoading(100), LOADING_MAX_MS);
+    return () => clearTimeout(timer);
+  }, [isLoading, setLoading]);
 
   // Le scroll de la page est bloque tant que l'ecran de chargement est affiche.
   useEffect(() => {
@@ -83,8 +116,6 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       revealSite();
     }
   }, []);
-
-  useEffect(() => {}, [loading]);
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>

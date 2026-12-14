@@ -11,18 +11,18 @@ import Work from "./Work";
 import TechStackNew from "./TechStackNew";
 import CallToAction from "./CallToAction";
 import setSplitText from "./utils/splitText";
+import { hasWebGL } from "../utils/webgl";
+import AvatarFallback from "./Character/AvatarFallback";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
-  const [isMobile] = useState<boolean>(window.innerWidth <= 768);
+  // L'avatar 3D s'affiche sur tous les ecrans (ordinateur, tablette,
+  // telephone). Sans WebGL, une image fixe de l'avatar le remplace.
+  const [webglAvailable] = useState<boolean>(() => hasWebGL());
   const [shouldRenderCharacter, setShouldRenderCharacter] = useState(false);
 
   useEffect(() => {
     const resizeHandler = () => {
       setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
     };
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
@@ -32,7 +32,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   }, []);
 
   useEffect(() => {
-    if (window.innerWidth <= 1024) return;
+    if (!webglAvailable) return;
 
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
     let idleId: number | undefined;
@@ -64,7 +64,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && !isMobile && shouldRenderCharacter && children}
+      {webglAvailable ? shouldRenderCharacter && children : <AvatarFallback />}
       <div className="container-main">
         <Landing />
         <About />
