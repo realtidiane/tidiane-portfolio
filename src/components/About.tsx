@@ -3,14 +3,18 @@ import { config } from "../config";
 
 const About = () => {
   return (
-    <div className="about-section" id="about">
+    <section className="about-section" id="about" aria-labelledby="about-title">
       <div className="about-me">
-        <h3 className="title">{config.about.title}</h3>
-        <p className="para">
-          {config.about.description}
-        </p>
+        <h2 className="title about-title" id="about-title">
+          {config.about.title}
+        </h2>
+        {config.about.paragraphs.map((paragraph) => (
+          <p className="para" key={paragraph.slice(0, 24)}>
+            {paragraph}
+          </p>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

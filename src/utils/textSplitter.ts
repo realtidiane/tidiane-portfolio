@@ -6,6 +6,7 @@ export class TextSplitter {
   elements: Element[] = [];
   selector: string | Function;
   private originalHTML: Map<Element, string> = new Map();
+  private labelled: Element[] = [];
 
   constructor(target: string | Element | NodeListOf<Element> | Element[], vars?: { type?: string; linesClass?: string }) {
     const type = vars?.type || "chars,words,lines";
@@ -30,6 +31,16 @@ export class TextSplitter {
       // Store original HTML for revert
       this.originalHTML.set(element, element.innerHTML);
 
+      // Accessibilite : un titre decoupe lettre par lettre est annonce lettre
+      // par lettre. On donne le texte complet au titre et on cache les
+      // lettres animees aux lecteurs d'ecran.
+      const fullText = (element.textContent || "").replace(/\s+/g, " ").trim();
+      const isHeading = /^H[1-6]$/.test(element.tagName);
+      if (type.includes("chars") && isHeading && fullText) {
+        element.setAttribute("aria-label", fullText);
+        this.labelled.push(element);
+      }
+
       if (type.includes("chars") && type.includes("words")) {
         // Split into words first, then chars
         this.splitWords(element);
@@ -53,12 +64,12 @@ export class TextSplitter {
     element.innerHTML = chars
       .map((char) => {
         if (char === " ") {
-          return '<span class="split-char"> </span>';
+          return '<span class="split-char" aria-hidden="true"> </span>';
         }
         if (char === "\n") {
           return "<br>";
         }
-        return `<span class="split-char">${char}</span>`;
+        return `<span class="split-char" aria-hidden="true">${char}</span>`;
       })
       .join("");
 
@@ -87,7 +98,7 @@ export class TextSplitter {
       const text = word.textContent || "";
       const chars = text.split("");
       word.innerHTML = chars
-        .map((char) => `<span class="split-char">${char}</span>`)
+        .map((char) => `<span class="split-char" aria-hidden="true">${char}</span>`)
         .join("");
       this.chars.push(...Array.from(word.querySelectorAll(".split-char")));
     });
@@ -133,9 +144,20 @@ export class TextSplitter {
         lineWrapper.style.display = "block";
         const firstItem = line[0];
         firstItem.parentNode?.insertBefore(lineWrapper, firstItem);
-        line.forEach((item) => {
+        line.forEach((item, index) => {
+          // L'espace qui suit le mot est deplace avec lui : sans cela, le texte
+          // copie (ou lu par Google) collait les mots entre eux.
+          const next = item.nextSibling;
           if (item.parentNode === lineWrapper.parentNode) {
             lineWrapper.appendChild(item);
+            if (
+              index < line.length - 1 &&
+              next &&
+              next.nodeType === Node.TEXT_NODE &&
+              !(next.textContent || "").trim()
+            ) {
+              lineWrapper.appendChild(next);
+            }
           }
         });
       });
@@ -151,6 +173,8 @@ export class TextSplitter {
         element.innerHTML = original;
       }
     });
+    this.labelled.forEach((element) => element.removeAttribute("aria-label"));
+    this.labelled = [];
     this.chars = [];
     this.words = [];
     this.lines = [];

@@ -26,12 +26,12 @@ const WhatIDo = () => {
     };
   }, []);
   return (
-    <div className="whatIDO">
+    <section className="whatIDO" aria-label="Ce que je fais">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          Ce <span className="hat-h2">que</span>{" "}
           <div>
-            &nbsp;I<span className="do-h2"> DO</span>
+            je <span className="do-h2">fais</span>
           </div>
         </h2>
       </div>
@@ -93,7 +93,7 @@ const WhatIDo = () => {
               <p>
                 {config.skills.develop.details}
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Outils</h5>
               <div className="what-content-flex">
                 {config.skills.develop.tools.map((tool, index) => (
                   <div key={index} className="what-tags">{tool}</div>
@@ -126,7 +126,7 @@ const WhatIDo = () => {
               <p>
                 {config.skills.secure.details}
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Outils</h5>
               <div className="what-content-flex">
                 {config.skills.secure.tools.map((tool, index) => (
                   <div key={index} className="what-tags">{tool}</div>
@@ -137,7 +137,7 @@ const WhatIDo = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -88,15 +88,16 @@ const Contact = () => {
             </p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Réseaux</h4>
             <a
               href={config.contact.github}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
+              aria-label="GitHub de Tidiane SY (nouvel onglet)"
             >
-              Github <MdArrowOutward />
+              GitHub <MdArrowOutward aria-hidden="true" />
             </a>
             <a
               href={config.contact.linkedin}
@@ -104,16 +105,17 @@ const Contact = () => {
               rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
+              aria-label="LinkedIn de Tidiane SY (nouvel onglet)"
             >
-              Linkedin <MdArrowOutward />
+              LinkedIn <MdArrowOutward aria-hidden="true" />
             </a>
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>{config.developer.fullName}</span>
+              Conçu et développé <br /> par <span>{config.developer.fullName}</span>
             </h2>
             <h5>
-              <MdCopyright /> {new Date().getFullYear()}
+              <MdCopyright aria-label="Copyright" /> {new Date().getFullYear()}
             </h5>
           </div>
         </div>

@@ -598,7 +598,7 @@ h2.landing-info-h2 {
 
   /* Le degrade sous l'en-tete masquait "Hello! Je suis". */
   .nav-fade {
-    height: 80px;
+    height: 96px;
   }
 
   .character-fallback img {

@@ -26,11 +26,6 @@
   margin-bottom: 90px;
 }
 
-.career-section h2>span {
-  font-family: "Geist Variable", "Geist", sans-serif;
-  font-weight: 300;
-}
-
 .career-info {
   position: relative;
   display: flex;
@@ -59,28 +54,53 @@
   gap: 50px;
 }
 
-.career-info h3 {
-  font-size: 48px;
+.career-list {
+  list-style: none;
   margin: 0;
-  font-weight: 500;
-  line-height: 45px;
+  padding: 0;
 }
 
-.career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
-  letter-spacing: 0.8px;
+/* Intitule (diplome ou poste) */
+.career-role h3 {
+  font-size: 26px;
+  line-height: 1.2;
   font-weight: 500;
   margin: 0;
 }
 
-.career-info h5 {
+/* Etablissement */
+.career-role h4 {
+  font-size: 17px;
+  line-height: 1.35;
   font-weight: 400;
-  letter-spacing: 0.7px;
-  font-size: 20px;
-  text-transform: capitalize;
-  margin: 10px 0px;
+  letter-spacing: 0.3px;
   color: var(--accentColor);
+  margin: 8px 0 0;
+}
+
+.career-info-box .career-role .career-period {
+  width: auto;
+  padding: 0;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #cfc6d8;
+}
+
+.career-info-box .career-year {
+  width: auto;
+  padding: 0;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.career-info-box > p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #ddd6e3;
 }
 
 .career-timeline {
@@ -149,22 +169,12 @@
     line-height: 50px;
   }
 
-  .career-info h4 {
+  .career-role h3 {
     font-size: 22px;
-    line-height: 24px;
-    width: 180px;
   }
 
-  .career-info h5 {
-    font-size: 17px;
-  }
-
-  .career-info h3 {
-    font-size: 40px;
-  }
-
-  .career-info-box p {
-    font-size: 14px;
+  .career-info-box .career-year {
+    font-size: 28px;
   }
 
   .career-info-in {
@@ -183,12 +193,8 @@
     line-height: 44px;
   }
 
-  .career-info h3 {
-    font-size: 36px;
-  }
-
-  .career-info h4 {
-    font-size: 20px;
+  .career-info-box .career-year {
+    font-size: 26px;
   }
 }
 
@@ -198,8 +204,8 @@
     line-height: 48px;
   }
 
-  .career-info h3 {
-    font-size: 38px;
+  .career-info-box .career-year {
+    font-size: 28px;
   }
 }
 
@@ -251,8 +257,18 @@
     gap: 0px;
   }
 
-  .career-info h3 {
-    font-size: 33px;
+  .career-info-in {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+
+  .career-info-box .career-year {
+    font-size: 20px;
+    color: var(--accentColor);
+  }
+
+  .career-role h3 {
+    font-size: 20px;
   }
 
   .career-info-in,

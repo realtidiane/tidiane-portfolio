@@ -75,18 +75,19 @@
 }
 
 .what-content p {
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 200;
-  letter-spacing: 0.7px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #ddd6e3;
 }
 
 .what-content h4 {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 1px;
   margin: 0px;
-  font-size: 14px;
-  opacity: 0.3;
+  font-size: 15px;
+  color: #b9aec8;
 }
 
 .what-content-in {
@@ -451,5 +452,61 @@
   .what-box h2 {
     font-size: 7rem;
     line-height: 6.8rem;
+  }
+}
+/* Telephone et petite tablette : encadres ouverts, texte lisible (15 px
+   minimum, gris clair). L'accordeon au toucher masquait la moitie du texte. */
+@media only screen and (max-width: 900px) {
+  .what-box:last-child,
+  .what-box-in {
+    height: auto;
+  }
+
+  .what-box-in {
+    gap: 20px;
+  }
+
+  .what-content,
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-noTouch:hover ~ .what-content,
+  .what-box-in:hover .what-noTouch:not(:hover),
+  .what-content.what-sibling {
+    height: auto;
+    min-height: auto;
+    padding: 28px 22px;
+  }
+
+  .what-content-in {
+    height: auto;
+    overflow: visible;
+  }
+
+  .what-content-in h5 {
+    opacity: 1;
+    font-size: 13px;
+    color: #b9aec8;
+  }
+
+  .what-content h3 {
+    font-size: 24px;
+  }
+
+  .what-content h4,
+  .what-content p {
+    font-size: 15px;
+  }
+
+  .what-content h5,
+  .what-content-flex {
+    opacity: 1;
+  }
+
+  .what-tags {
+    font-size: 13px;
+  }
+
+  .what-arrow {
+    display: none;
   }
 }
