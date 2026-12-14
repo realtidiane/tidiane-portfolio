@@ -114,9 +114,9 @@ const Contact = () => {
             <h2>
               Conçu et développé <br /> par <span>{config.developer.fullName}</span>
             </h2>
-            <h5>
+            <p className="contact-year">
               <MdCopyright aria-label="Copyright" /> {new Date().getFullYear()}
-            </h5>
+            </p>
           </div>
         </div>
       </div>

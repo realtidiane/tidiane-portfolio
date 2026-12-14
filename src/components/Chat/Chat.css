@@ -356,3 +356,8 @@
   box-shadow: 0 0 20px rgba(194, 164, 255, 0.4);
 }
 
+
+/* Pas de bouton de chat par-dessus l'ecran de chargement. */
+body.is-loading .chat-widget {
+  display: none;
+}

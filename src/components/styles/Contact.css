@@ -50,13 +50,14 @@ a.contact-social {
 .contact-box h2 > span {
   color: var(--accentColor);
 }
-.contact-box h5 {
+.contact-box .contact-year {
+  margin: 20px 0 0;
   font-size: 14px;
   font-weight: 500;
   line-height: 14px;
   display: flex;
   gap: 8px;
-  opacity: 0.5;
+  color: #b9aec8;
 }
 @media only screen and (min-width: 600px) {
   .contact-section h3 {
@@ -112,7 +113,7 @@ a.contact-social {
     margin-top: 10px;
     margin-bottom: 20px;
   }
-  .contact-box h5 {
+  .contact-box .contact-year {
     font-size: 20px;
     line-height: 20px;
     gap: 10px;
