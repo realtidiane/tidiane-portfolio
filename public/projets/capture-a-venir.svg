@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Capture à venir">
+  <rect width="1200" height="675" fill="#141018"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="none" stroke="#c2a4ff" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="14 12"/>
+  <g fill="none" stroke="#c2a4ff" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(540 250)">
+    <rect x="0" y="12" width="120" height="86" rx="12"/>
+    <circle cx="60" cy="55" r="22"/>
+    <path d="M38 12 l10 -14 h24 l10 14"/>
+  </g>
+  <text x="600" y="420" text-anchor="middle" font-family="Geist Variable, Geist, Arial, sans-serif" font-size="38" fill="#e4dde9">Capture à venir</text>
+</svg>

@@ -52,42 +52,6 @@ export const config = {
             description: ""
         }
     ],
-    projects: [
-        {
-            id: 1,
-            title: "Aria",
-            category: "Intelligence artificielle",
-            technologies: "Python, FastAPI, React, IA",
-            image: "/images/aria.webp",
-            description: "Application d'audit assiste par l'IA. Interface moderne et réactive pour l'interaction homme-machine.",
-            link: "https://aria.deadsec.tech"
-        },
-        {
-            id: 2,
-            title: "Senegram",
-            category: "Réseau social · Communication",
-            technologies: "React, Node.js, Python, WebSocket, MongoDB",
-            image: "/images/senegram.webp",
-            description: "Plateforme de communication et de réseau social développée pour la communauté sénégalaise. Messagerie en temps réel, partage de contenu et profils utilisateurs.",
-            link: "https://senegram.deadsec.tech"
-        },
-        {
-            id: 3,
-            title: "Infrastructure virtualisée",
-            category: "DevOps · Virtualisation",
-            technologies: "Proxmox, Ceph, OpenStack, Ansible, Linux, Docker",
-            image: "/images/virtualization.webp",
-            description: "Infrastructure virtualisée haute disponibilité avec Proxmox, Ceph et OpenStack. Automatisation avec Ansible et conteneurisation avec Docker.",
-        },
-        {
-            id: 4,
-            title: "Système de monitoring et Blue Team",
-            category: "Sécurité défensive",
-            technologies: "Wazuh, YARA, Volatility, IDS/IPS, VPN, TLS, WAF, Linux",
-            image: "/images/blue-team.webp",
-            description: "Système de détection et de réponse aux incidents avec SIEM Wazuh, règles YARA, analyses forensics avec Volatility, et durcissement réseau avec IDS/IPS, VPN et WAF.",
-        }
-    ],
     contact: {
         email: "tidianepro.sn@gmail.com",
         github: "https://github.com/realtidiane",

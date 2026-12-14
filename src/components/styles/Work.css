@@ -75,7 +75,7 @@
   text-align: right;
 }
 
-.work-title h3 {
+.work-number {
   font-size: 50px;
   line-height: 50px;
   margin: 0;
@@ -83,16 +83,64 @@
 }
 
 .work-info h4 {
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 500;
   margin: 0;
 }
 
 .work-info p {
-  font-weight: 200;
-  color: #adacac;
+  font-weight: 400;
+  color: #cfc6d8;
   margin: 0;
   margin-top: 3px;
+}
+
+.work-flex {
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+/* Titre du projet (lien vers l'etude de cas) */
+.work-title h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.work-title h3 a:hover {
+  color: var(--accentColor);
+}
+
+.work-title h3 a:focus-visible,
+.work-section a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.work-info .work-summary {
+  margin: 12px 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e4dde9;
+}
+
+.work-info h4 {
+  margin-top: 0;
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.work-actions .project-links {
+  margin-top: 0;
 }
 
 .work-info>p {
@@ -147,7 +195,10 @@
 
 .work-image img {
   max-width: 100%;
-  max-height: 350px;
+  max-height: 300px;
+  height: auto;
+  width: auto;
+  border-radius: 10px;
 }
 
 @media only screen and (max-height: 900px) {
@@ -168,7 +219,7 @@
 }
 
 @media only screen and (max-width: 1400px) {
-  .work-title h3 {
+  .work-number {
     font-size: 35px;
   }
 
@@ -324,7 +375,7 @@
     margin-bottom: 20px;
   }
 
-  .work-title h3 {
+  .work-number {
     font-size: 30px;
     line-height: 30px;
   }

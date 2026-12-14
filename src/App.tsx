@@ -4,7 +4,8 @@ import "./App.css";
 
 const CharacterModel = lazy(() => import("./components/Character"));
 const MainContainer = lazy(() => import("./components/MainContainer"));
-const MyWorks = lazy(() => import("./pages/MyWorks"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectPage = lazy(() => import("./pages/ProjectPage"));
 import { LoadingProvider, markSiteRevealed } from "./context/LoadingProvider";
 import ChatWidget from "./components/Chat/ChatWidget";
 
@@ -33,13 +34,23 @@ const App = () => {
           }
         />
         <Route
-          path="/myworks"
+          path="/projets"
           element={
-            <Suspense fallback={<div>Loading...</div>}>
-              <MyWorks />
+            <Suspense fallback={<div className="page-loading">Chargement…</div>}>
+              <Projects />
             </Suspense>
           }
         />
+        <Route
+          path="/projets/:slug"
+          element={
+            <Suspense fallback={<div className="page-loading">Chargement…</div>}>
+              <ProjectPage />
+            </Suspense>
+          }
+        />
+        {/* Ancienne adresse de la page des projets. */}
+        <Route path="/myworks" element={<Navigate to="/projets" replace />} />
         {/* Ancienne page du jeu d'echecs, supprimee. */}
         <Route path="/play" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />

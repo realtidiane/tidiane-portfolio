@@ -1,0 +1,2 @@
+Deposer ici les rapports exportes en PDF (version anonymisee),
+puis les referencer dans src/data/reports.ts et/ou src/data/projects.ts (liens.rapport).

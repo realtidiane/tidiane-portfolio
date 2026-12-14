@@ -1,0 +1,367 @@
+/* Pages Projets (/projets) et etude de cas (/projets/:slug). */
+.projects-page {
+  min-height: 100vh;
+  background-color: var(--backgroundColor);
+  padding: 40px 40px 120px;
+  box-sizing: border-box;
+  color: #eae5ec;
+}
+
+.projects-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1300px;
+  margin: 0 auto 40px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  color: var(--accentColor);
+  font-size: 15px;
+  padding: 10px 20px;
+  border: 1px solid var(--accentColor);
+  border-radius: 30px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.back-button:hover {
+  background: var(--accentColor);
+  color: #0b080c;
+}
+
+.projects-page a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.projects-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.projects-header h1 {
+  font-size: 64px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #c2a4ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.projects-header p {
+  margin: 0;
+  font-size: 18px;
+  color: #cfc6d8;
+}
+
+/* Grille de cartes */
+.projects-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: rgba(194, 164, 255, 0.7);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(194, 164, 255, 0.12);
+}
+
+.project-card-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #141018;
+}
+
+.project-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accentColor);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.project-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+
+.project-card-info h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* Le titre est le lien principal ; sa zone cliquable couvre la carte. */
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-card-category {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accentColor);
+  letter-spacing: 0.3px;
+}
+
+.project-card-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #ddd6e3;
+}
+
+.project-card-stack {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b9aec8;
+}
+
+/* Rapports */
+.reports {
+  max-width: 1300px;
+  margin: 80px auto 0;
+}
+
+.reports h2 {
+  font-size: 40px;
+  font-weight: 500;
+  margin: 0 0 24px;
+}
+
+.reports-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.report-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.report-item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.report-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #cfc6d8;
+}
+
+/* Etude de cas */
+.project-article {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.project-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.project-hero h1 {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.project-lead {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #ddd6e3;
+}
+
+.project-block {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-block h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
+.project-block p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #e4dde9;
+}
+
+.project-stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-stack li {
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.project-results {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.project-captures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.project-captures figure {
+  margin: 0;
+}
+
+.project-captures img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #141018;
+  display: block;
+}
+
+.project-captures figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #cfc6d8;
+}
+
+.project-report-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 80vh;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #fff;
+}
+
+.project-report-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Encadre de developpement : informations manquantes dans projects.ts */
+.project-todo {
+  margin-bottom: 32px;
+  padding: 16px 20px;
+  border: 2px dashed #f0b35a;
+  border-radius: 12px;
+  color: #f7d9a8;
+  font-size: 14px;
+}
+
+.project-todo ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+@media only screen and (max-width: 768px) {
+  .projects-page {
+    padding: 24px 18px 100px;
+  }
+
+  .projects-header h1 {
+    font-size: 44px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-hero h1 {
+    font-size: 40px;
+  }
+
+  .project-lead {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card:hover,
+  .project-card:focus-within {
+    transition: none;
+    transform: none;
+  }
+}

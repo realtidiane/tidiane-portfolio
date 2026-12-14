@@ -1,10 +1,10 @@
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect } from "react";
-import { config } from "../config";
 import { Link } from "react-router-dom";
+import { projects, projectCover } from "../data/projects";
+import ProjectLinks, { ProjectStatus } from "./ProjectLinks";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,42 +59,73 @@ const Work = () => {
     };
   }, []);
   return (
-    <div className="work-section" id="work">
+    <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="work-container section-container">
-        <h2>
-          Mon <span>Travail</span>
-        </h2>
-        <div className="work-flex">
-          {config.projects.slice(0, 5).map((project, index) => (
-            <div className="work-box" key={project.id}>
+        <h2 id="work-title">Projets</h2>
+        <ul className="work-flex">
+          {projects.slice(0, 5).map((project, index) => (
+            <li className="work-box" key={project.slug}>
               <div className="work-info">
                 <div className="work-title">
-                  <h3>0{index + 1}</h3>
-
+                  <p className="work-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
                   <div>
-                    <h4>{project.title}</h4>
-                    <p>{project.category}</p>
+                    <h3>
+                      <Link to={`/projets/${project.slug}`} data-cursor="disable">
+                        {project.titre}
+                      </Link>
+                    </h3>
+                    <p>{project.categorie}</p>
                   </div>
                 </div>
-                <h4>Technologies</h4>
-                <p>{project.technologies}</p>
+                <ProjectStatus statut={project.statut} />
+                <p className="work-summary">{project.resume}</p>
+                <h4>Outils</h4>
+                <p>{project.stack.join(", ")}</p>
+                <div className="work-actions">
+                  <Link
+                    to={`/projets/${project.slug}`}
+                    className="project-link project-link-primary"
+                    data-cursor="disable"
+                  >
+                    Voir le projet
+                  </Link>
+                  <ProjectLinks project={project} compact />
+                </div>
               </div>
-              <WorkImage image={project.image} alt={project.title} link={project.link} />
-            </div>
+              <div className="work-image">
+                <Link
+                  className="work-image-in"
+                  to={`/projets/${project.slug}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  data-cursor="disable"
+                >
+                  <img
+                    src={projectCover(project)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={630}
+                  />
+                </Link>
+              </div>
+            </li>
           ))}
-          {/* See All Works Button */}
-          <div className="work-box work-box-cta">
+          <li className="work-box work-box-cta">
             <div className="see-all-works">
-              <h3>Voir tous les travaux</h3>
-              <p>Découvrez tous mes projets et créations</p>
-              <Link to="/myworks" className="see-all-btn" data-cursor="disable">
-                Voir tous les travaux →
+              <h3>Tous les projets</h3>
+              <p>Études de cas, captures et rapports.</p>
+              <Link to="/projets" className="see-all-btn" data-cursor="disable">
+                Voir tous les projets →
               </Link>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 };
 
