@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 
 const CharacterModel = lazy(() => import("./components/Character"));
 const MainContainer = lazy(() => import("./components/MainContainer"));
 const MyWorks = lazy(() => import("./pages/MyWorks"));
-const Play = lazy(() => import("./pages/Play"));
 import { LoadingProvider, markSiteRevealed } from "./context/LoadingProvider";
+import ChatWidget from "./components/Chat/ChatWidget";
 
 const App = () => {
   useEffect(() => {
@@ -40,15 +40,11 @@ const App = () => {
             </Suspense>
           }
         />
-        <Route
-          path="/play"
-          element={
-            <Suspense fallback={<div>Loading...</div>}>
-              <Play />
-            </Suspense>
-          }
-        />
+        {/* Ancienne page du jeu d'echecs, supprimee. */}
+        <Route path="/play" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <ChatWidget />
     </BrowserRouter>
   );
 };
