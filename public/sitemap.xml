@@ -2,8 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tidiane-portfolio.vercel.app/</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets</loc></url>
-  <url><loc>https://tidiane-portfolio.vercel.app/projets/aria</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets/senegram</loc></url>
-  <url><loc>https://tidiane-portfolio.vercel.app/projets/infrastructure-virtualisee</loc></url>
-  <url><loc>https://tidiane-portfolio.vercel.app/projets/supervision-blue-team</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/laboratoire-siem-wazuh</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/analyse-forensique-volatility</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/virtualisation-haute-disponibilite</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/ansible-infrastructure-as-code</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/services-reseau-telecoms</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/securite-reseaux-services-web</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/aria</loc></url>
 </urlset>

@@ -51,49 +51,28 @@ const todo = (slug: string, champ: string, aFournir: string): string => {
   return "";
 };
 
+// Contenu repris du CV (public/CV_Cheikh_Ahmed_Tidiane_SY.pdf). Rien d'autre.
+const capture = (slug: string) => ({
+  src: CAPTURE_A_VENIR,
+  legende: todo(slug, "captures", `Fournir 2 ou 3 captures réelles dans public/projets/${slug}/.`),
+});
+
 export const projects: Project[] = [
-  {
-    slug: "aria",
-    titre: "Aria",
-    categorie: "Intelligence artificielle · Sécurité",
-    resume: "Application d'audit de sécurité assistée par l'IA.",
-    probleme: todo("aria", "probleme", "Décrire le besoin de départ (pour qui, quel problème)."),
-    role: todo("aria", "role", "Décrire ce que j'ai fait concrètement (back-end, interface, modèle, tests…)."),
-    stack: ["Python", "FastAPI", "React"],
-    resultats: [
-      todo("aria", "resultats", "Ajouter 1 à 3 résultats, chiffrés si possible."),
-    ].filter(Boolean),
-    captures: [
-      {
-        src: CAPTURE_A_VENIR,
-        legende: todo("aria", "captures", "Fournir 2 ou 3 captures réelles dans public/projets/aria/."),
-      },
-    ],
-    liens: {
-      github: todo("aria", "github", "Lien GitHub du dépôt Aria (à fournir)."),
-      // demo : la démo aria.deadsec.tech est hors ligne depuis la fin du VPS.
-    },
-    statut: "démo hors ligne",
-    couverture: "/images/aria.webp",
-  },
   {
     slug: "senegram",
     titre: "Senegram",
-    categorie: "Réseau social · Communication",
-    resume:
-      "Plateforme de communication et de réseau social : messagerie en temps réel, partage de contenu et profils utilisateurs.",
-    probleme: todo("senegram", "probleme", "Décrire le besoin de départ (pour qui, quel problème)."),
-    role: todo("senegram", "role", "Décrire ce que j'ai fait concrètement."),
-    stack: ["React", "Node.js", "Python", "WebSocket", "MongoDB"],
+    categorie: "Développement",
+    resume: "Messagerie web temps réel de type WhatsApp : messages, appels, authentification.",
+    probleme:
+      "Projet de fin de Licence 3 (UNCHK), mené en équipe de six de mai à juillet 2026 : réaliser une messagerie web de type WhatsApp.",
+    role: todo("senegram", "role", "Préciser ma part dans l'équipe de six (front, back, temps réel, appels…)."),
+    stack: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.IO", "MySQL 8", "WebRTC", "JWT"],
     resultats: [
-      todo("senegram", "resultats", "Ajouter 1 à 3 résultats, chiffrés si possible."),
-    ].filter(Boolean),
-    captures: [
-      {
-        src: CAPTURE_A_VENIR,
-        legende: todo("senegram", "captures", "Fournir 2 ou 3 captures réelles dans public/projets/senegram/."),
-      },
+      "Échanges en temps réel avec Socket.IO",
+      "Appels via WebRTC",
+      "Authentification JWT et mots de passe hachés avec bcrypt",
     ],
+    captures: [capture("senegram")],
     liens: {
       github: "https://github.com/realtidiane/senegram",
       // demo : senegram.deadsec.tech est hors ligne depuis la fin du VPS.
@@ -103,50 +82,120 @@ export const projects: Project[] = [
     couverture: "/images/senegram.webp",
   },
   {
-    slug: "infrastructure-virtualisee",
-    titre: "Infrastructure virtualisée",
-    categorie: "DevOps · Virtualisation",
-    resume:
-      "Infrastructure virtualisée avec Proxmox, Ceph et OpenStack, automatisée avec Ansible.",
-    probleme: todo("infrastructure-virtualisee", "probleme", "Décrire le contexte (projet de formation, lab personnel…) et l'objectif."),
-    role: todo("infrastructure-virtualisee", "role", "Décrire ce que j'ai mis en place concrètement."),
-    stack: ["Proxmox", "Ceph", "OpenStack", "Ansible", "Linux", "Docker"],
-    resultats: [
-      todo("infrastructure-virtualisee", "resultats", "Ajouter 1 à 3 résultats (ex. nombre de nœuds, tests de bascule)."),
-    ].filter(Boolean),
-    captures: [
-      {
-        src: CAPTURE_A_VENIR,
-        legende: todo("infrastructure-virtualisee", "captures", "Fournir des captures réelles dans public/projets/infrastructure-virtualisee/."),
-      },
-    ],
-    liens: {
-      rapport: todo("infrastructure-virtualisee", "rapport", "Rapport d'infrastructure (PDF ou lien Google Drive) à fournir."),
-    },
-    couverture: "/images/virtualization.webp",
-  },
-  {
-    slug: "supervision-blue-team",
-    titre: "Supervision et Blue Team",
+    slug: "laboratoire-siem-wazuh",
+    titre: "Laboratoire SIEM Wazuh + YARA + LLM",
     categorie: "Sécurité défensive",
-    resume:
-      "Détection et réponse aux incidents avec Wazuh, règles YARA et analyse mémoire avec Volatility.",
-    probleme: todo("supervision-blue-team", "probleme", "Décrire le contexte et l'objectif."),
-    role: todo("supervision-blue-team", "role", "Décrire ce que j'ai fait concrètement (règles écrites, scénarios testés…)."),
-    stack: ["Wazuh", "YARA", "Volatility", "IDS/IPS", "VPN", "TLS", "WAF", "Linux"],
+    resume: "SIEM Wazuh avec réponse active YARA et alertes enrichies par IA.",
+    probleme: todo("laboratoire-siem-wazuh", "probleme", "Décrire le contexte (formation, lab personnel) et l'objectif."),
+    role:
+      "Laboratoire SIEM avec des agents Ubuntu et Windows, et analyse de leurs évaluations de sécurité. Réponse active : YARA détecte un fichier malveillant et le supprime, puis l'alerte est enrichie par un LLM (via OpenRouter).",
+    stack: ["Wazuh", "YARA", "LLM via OpenRouter", "Ubuntu", "Windows"],
     resultats: [
-      todo("supervision-blue-team", "resultats", "Ajouter 1 à 3 résultats (ex. nombre de règles de détection testées)."),
+      todo("laboratoire-siem-wazuh", "resultats", "Ajouter 1 à 3 résultats (ex. nombre de règles testées, délai de réponse)."),
     ].filter(Boolean),
-    captures: [
-      {
-        src: CAPTURE_A_VENIR,
-        legende: todo("supervision-blue-team", "captures", "Fournir des captures réelles dans public/projets/supervision-blue-team/."),
-      },
-    ],
+    captures: [capture("laboratoire-siem-wazuh")],
     liens: {
-      rapport: todo("supervision-blue-team", "rapport", "Rapport (PDF ou lien Google Drive) à fournir."),
+      rapport: todo("laboratoire-siem-wazuh", "rapport", "Rapport (PDF ou lien Google Drive) à fournir."),
     },
     couverture: "/images/blue-team.webp",
+  },
+  {
+    slug: "analyse-forensique-volatility",
+    titre: "Analyse forensique avec Volatility",
+    categorie: "Sécurité défensive · DFIR",
+    resume: "Analyse d'un dump mémoire Windows compromis par Meterpreter.",
+    probleme: todo("analyse-forensique-volatility", "probleme", "Décrire le contexte (exercice, CTF, formation) et la question posée."),
+    role:
+      "Analyse d'un dump mémoire Windows compromis par Meterpreter : identification du profil, psscan, netscan, hashdump, reconstitution du scénario d'intrusion et préservation de la preuve par hash.",
+    stack: ["Volatility", "Windows", "DFIR"],
+    resultats: [
+      todo("analyse-forensique-volatility", "resultats", "Ajouter les conclusions principales (sans données sensibles)."),
+    ].filter(Boolean),
+    captures: [capture("analyse-forensique-volatility")],
+    liens: {
+      rapport: todo("analyse-forensique-volatility", "rapport", "Rapport d'analyse (PDF ou lien Google Drive) à fournir."),
+    },
+  },
+  {
+    slug: "virtualisation-haute-disponibilite",
+    titre: "Virtualisation haute disponibilité",
+    categorie: "Réseaux et systèmes",
+    resume: "Cluster Proxmox à haute disponibilité avec stockage Ceph.",
+    probleme: todo("virtualisation-haute-disponibilite", "probleme", "Décrire le contexte et l'objectif."),
+    role: "Mise en place d'un cluster Proxmox à haute disponibilité avec stockage Ceph, et découverte d'OpenStack.",
+    stack: ["Proxmox", "Ceph", "OpenStack"],
+    resultats: [
+      todo("virtualisation-haute-disponibilite", "resultats", "Ajouter 1 à 3 résultats (ex. nombre de nœuds, test de bascule)."),
+    ].filter(Boolean),
+    captures: [capture("virtualisation-haute-disponibilite")],
+    liens: {
+      rapport: todo("virtualisation-haute-disponibilite", "rapport", "Rapport d'infrastructure (PDF ou lien Google Drive) à fournir."),
+    },
+  },
+  {
+    slug: "ansible-infrastructure-as-code",
+    titre: "Ansible, infrastructure as code",
+    categorie: "DevOps",
+    resume: "Playbooks multi-OS pour configurer Linux et Windows à distance.",
+    probleme: todo("ansible-infrastructure-as-code", "probleme", "Décrire le contexte et l'objectif."),
+    role:
+      "Playbooks multi-OS avec gestion des utilisateurs, rôles, handlers et templates Jinja2, et configuration à distance de Windows via WinRM.",
+    stack: ["Ansible", "Linux", "Windows", "Apache", "OpenSSH", "WinRM", "Jinja2"],
+    resultats: [
+      todo("ansible-infrastructure-as-code", "resultats", "Ajouter 1 à 3 résultats."),
+    ].filter(Boolean),
+    captures: [capture("ansible-infrastructure-as-code")],
+    liens: {
+      github: todo("ansible-infrastructure-as-code", "github", "Lien GitHub des playbooks, s'il est public."),
+    },
+  },
+  {
+    slug: "services-reseau-telecoms",
+    titre: "Services réseau et télécoms",
+    categorie: "Réseaux et systèmes",
+    resume: "Téléphonie sur IP avec Asterisk, supervision réseau, administration Windows Server et Ubuntu.",
+    probleme: todo("services-reseau-telecoms", "probleme", "Décrire le contexte et l'objectif."),
+    role:
+      "Serveur de téléphonie sur IP avec Asterisk, serveur de supervision réseau, et administration de réseaux sous Windows Server et Ubuntu.",
+    stack: ["Asterisk", "Supervision réseau", "Windows Server", "Ubuntu"],
+    resultats: [
+      todo("services-reseau-telecoms", "resultats", "Ajouter 1 à 3 résultats."),
+    ].filter(Boolean),
+    captures: [capture("services-reseau-telecoms")],
+    liens: {},
+  },
+  {
+    slug: "securite-reseaux-services-web",
+    titre: "Sécurité des réseaux et des services web",
+    categorie: "Cybersécurité",
+    resume: "Architectures sécurisées avec IDS/IPS, VPN, TLS et WAF.",
+    probleme: todo("securite-reseaux-services-web", "probleme", "Décrire le contexte et l'objectif."),
+    role:
+      "Mise en place d'architectures sécurisées avec IDS/IPS, et mise en pratique de mesures de protection des réseaux et des services web.",
+    stack: ["IDS/IPS", "VPN", "TLS", "WAF"],
+    resultats: [
+      todo("securite-reseaux-services-web", "resultats", "Ajouter 1 à 3 résultats."),
+    ].filter(Boolean),
+    captures: [capture("securite-reseaux-services-web")],
+    liens: {},
+  },
+  {
+    // Absent du CV : a confirmer (s'agit-il de la plateforme du stage RTN ?).
+    slug: "aria",
+    titre: "Aria",
+    categorie: "Intelligence artificielle · Sécurité",
+    resume: "Application d'audit de sécurité assistée par l'IA.",
+    probleme: todo("aria", "probleme", "Projet absent du CV : confirmer qu'il doit rester, et décrire le besoin."),
+    role: todo("aria", "role", "Décrire ce que j'ai fait concrètement."),
+    stack: ["Python", "FastAPI", "React"],
+    resultats: [todo("aria", "resultats", "Ajouter 1 à 3 résultats.")].filter(Boolean),
+    captures: [capture("aria")],
+    liens: {
+      github: todo("aria", "github", "Lien GitHub du dépôt Aria (à fournir)."),
+      // demo : aria.deadsec.tech est hors ligne depuis la fin du VPS.
+    },
+    statut: "démo hors ligne",
+    couverture: "/images/aria.webp",
   },
 ];
 

@@ -1,0 +1,2 @@
+Deposer ici les captures reelles du projet (WebP conseille, 1600 px de large max),
+puis referencer chaque fichier dans src/data/projects.ts (champ captures).

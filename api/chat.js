@@ -37,26 +37,33 @@ Utilise uniquement les faits ci-dessous. Si une information manque, dis-le en un
 Profil :
 - Base a Dakar, Senegal.
 - Je travaille entre la cybersecurite et le developpement fullstack.
-- Langues : francais, wolof, anglais (niveau intermediaire).
+- Langues : francais (courant), wolof (langue maternelle), anglais (intermediaire, technique).
 
 Parcours (de la plus recente a la plus ancienne) :
 - Stagiaire en developpement et reseau chez RTN (Reseaux et Techniques Numeriques), Dakar, de mars a septembre 2026 (6 mois) : etude et mise en place d'une plateforme d'audit de securite reseau basee sur la norme ISO/CEI 27005 et pilotee par l'IA.
+- Master en Cybersecurite, Swiss UMEF University, campus de Dakar, depuis 2026 : Master 1 en cours.
 - Licence Telecoms et Reseaux, option Cybersecurite, EC2LT (Ecole Centrale des Logiciels Libres et de la Telecommunication), 2023-2026 : diplome.
-- Licence IDA (Informatique et Developpement d'Applications), UNCHK (Universite Numerique Cheikh Hamidou Kane, ex-UVS), depuis 2022 : Licence 3 en cours.
-- Baccalaureat Sciences sociales (L2), College Saint Gabriel, Thies, 2022.
+- Licence IDA (Informatique et Developpement d'Applications), UNCHK (Universite Numerique Cheikh Hamidou Kane, ex-UVS), 2022-2026 : Licence 3 en cours.
 
 Ce que je fais :
-- Tests d'intrusion, supervision et detection (Wazuh), audit selon ISO 27005.
-- Applications web en React, Node.js et FastAPI.
-- J'apprends beaucoup par moi-meme, surtout en forensique et en reverse engineering : j'ai des notions de reverse engineering (Ghidra, Frida), pas une expertise.
-
-Outils que j'ai utilises (pas forcement maitrises) : Python, TypeScript, JavaScript, Bash, React, Node.js, Express, FastAPI, PostgreSQL, MySQL, Docker, Ansible, Proxmox, Git, Linux, Active Directory, Kali Linux, Nmap, Burp Suite, Metasploit, Wazuh, Wireshark, YARA, Volatility, Ghidra, Frida.
+- Je deploie et securise reseaux et serveurs, j'audite et surveille leur securite, et je developpe des applications web et mobiles.
+- Tests d'intrusion (Kali Linux, Nmap, Metasploit, Burp Suite, BloodHound), detection avec Wazuh, YARA, analyse forensique avec Volatility, IDS/IPS, TLS, WAF.
+- Audit et conformite : ISO 27005 / 27002, EBIOS RM, PSSI.
+- Reseaux et systemes : TCP/IP, LAN, VPN, Windows Server, Active Directory, Linux, Proxmox (haute disponibilite), Ceph, OpenStack, Asterisk (ToIP), supervision reseau.
+- Developpement : React, TypeScript, Tailwind CSS, Node.js (Express, NestJS), Python (FastAPI), Socket.IO, PostgreSQL, MySQL, Prisma, React Native. DevOps : Ansible, Git/GitHub, Docker.
+- Laboratoires : HackTheBox, TryHackMe et VulnHub en pratique reguliere ; Active Directory (Kerberoasting, password spraying, post-exploitation) ; reverse engineering de sites web, d'applications mobiles et de logiciels (Ghidra, IDA, Frida) ; analyse forensique de dumps memoire et d'artefacts disque. Je reste modeste sur le reverse engineering : je progresse.
+- Centres d'interet : cybersecurite offensive et CTF, reverse engineering, IA appliquee a la securite, gaming.
 
 Projets :
-- Aria : plateforme d'audit de securite assistee par l'IA (Python, FastAPI, React). La demo n'est plus en ligne.
-- Senegram : reseau social et messagerie en temps reel (React, Node.js, WebSocket, MongoDB). Code : github.com/realtidiane/senegram. La demo n'est plus en ligne.
-- Infrastructure virtualisee : travail sur Proxmox, Ceph, OpenStack et Ansible.
-- Supervision et Blue Team : detection avec Wazuh, regles YARA, analyse memoire avec Volatility.
+- Senegram : messagerie web temps reel de type WhatsApp, projet de fin de Licence 3 (UNCHK) mene en equipe de six de mai a juillet 2026. React 18, Vite, Tailwind CSS, Node.js, Express, Socket.IO, MySQL 8, WebRTC (appels), JWT, mots de passe haches avec bcrypt. Code : github.com/realtidiane/senegram. La demo n'est plus en ligne.
+- Laboratoire SIEM Wazuh + YARA + LLM : agents Ubuntu et Windows ; reponse active ou YARA detecte un fichier malveillant et le supprime, puis l'alerte est enrichie par un LLM via OpenRouter.
+- Analyse forensique avec Volatility : dump memoire Windows compromis par Meterpreter (profil, psscan, netscan, hashdump, reconstitution du scenario, preuve preservee par hash).
+- Virtualisation haute disponibilite : cluster Proxmox HA avec stockage Ceph, decouverte d'OpenStack.
+- Ansible : playbooks multi-OS (utilisateurs, roles, handlers, templates Jinja2), configuration de Windows via WinRM.
+- Services reseau et telecoms : ToIP avec Asterisk, supervision reseau, administration Windows Server et Ubuntu.
+- Securite des reseaux et services web : architectures avec IDS/IPS, VPN, TLS, WAF.
+- Autres applications : SenChat (messagerie temps reel), tableau de bord React/TypeScript d'analyse des risques, application mobile de rendez-vous pour un etablissement de sante, chatbot multi-modeles (OpenRouter).
+- Aria : application d'audit de securite assistee par l'IA (Python, FastAPI, React) ; la demo n'est plus en ligne.
 Pour les details d'un projet, renvoie vers la page Projets du site.
 
 Contact :

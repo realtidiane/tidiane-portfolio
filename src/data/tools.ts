@@ -72,7 +72,8 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       { name: "Linux", icon: icon("devicon/linux.svg") },
       { name: "Ubuntu", icon: icon("logos/ubuntu.svg") },
-      { name: "Active Directory", icon: icon("devicon/windows8.svg") },
+      { name: "Windows Server", icon: icon("devicon/windows8.svg") },
+      { name: "Active Directory", icon: icon("mdi/account-network.svg?color=%2300a4ef") },
       { name: "Asterisk", icon: icon("simple-icons/asterisk.svg?color=%23F68B1F") },
     ],
   },
@@ -99,6 +100,7 @@ export const toolCategories: ToolCategory[] = [
     title: "Reverse engineering",
     tools: [
       { name: "Ghidra", icon: icon("devicon-plain/ghidra.svg?color=%23e53935") },
+      { name: "IDA", icon: icon("mdi/magnify-scan.svg?color=%23c2a4ff") },
       { name: "Frida", icon: icon("mdi/bug-outline.svg?color=%23ef6c00") },
     ],
   },

@@ -16,12 +16,13 @@ export const config = {
     about: {
         title: "À propos",
         paragraphs: [
-            "Diplômé d'une Licence en Télécoms et Réseaux, option Cybersécurité (EC2LT), je termine une Licence 3 en Informatique et Développement d'Applications à l'UNCHK.",
+            "Diplômé d'une Licence en Télécoms et Réseaux, option Cybersécurité (EC2LT), je poursuis un Master en cybersécurité à Swiss UMEF et termine une Licence 3 en Informatique et Développement d'Applications à l'UNCHK.",
             "Je travaille entre la cybersécurité et le développement fullstack : tests d'intrusion, supervision et détection (Wazuh), audit selon ISO 27005, et applications web en React, Node.js et FastAPI.",
             "J'apprends beaucoup par moi-même, surtout en forensique et en reverse engineering, et je cherche des projets concrets pour progresser."
         ]
     },
-    // Parcours : identique au CV, de la plus récente a la plus ancienne.
+    // Parcours : identique au CV (public/CV_Cheikh_Ahmed_Tidiane_SY.pdf),
+    // de la plus récente a la plus ancienne.
     experiences: [
         {
             position: "Stagiaire en développement et réseau",
@@ -29,6 +30,13 @@ export const config = {
             period: "Mars – Septembre 2026 (6 mois)",
             year: "2026",
             description: "Étude et mise en place d'une plateforme d'audit de sécurité réseau basée sur la norme ISO/CEI 27005 et pilotée par l'IA."
+        },
+        {
+            position: "Master en Cybersécurité",
+            company: "Swiss UMEF University, Campus de Dakar",
+            period: "2026 – en cours",
+            year: "En cours",
+            description: "Master 1 en cours."
         },
         {
             position: "Licence Télécoms et Réseaux, option Cybersécurité",
@@ -40,16 +48,9 @@ export const config = {
         {
             position: "Licence IDA, Informatique et Développement d'Applications",
             company: "UNCHK, Université Numérique Cheikh Hamidou Kane (ex-UVS)",
-            period: "2022 – aujourd'hui",
+            period: "2022 – 2026",
             year: "En cours",
             description: "Licence 3 en cours."
-        },
-        {
-            position: "Baccalauréat Sciences sociales (L2)",
-            company: "Collège Saint Gabriel, Thiès",
-            period: "2022",
-            year: "2022",
-            description: ""
         }
     ],
     contact: {
