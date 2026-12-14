@@ -18,14 +18,31 @@ const setLighting = (scene: THREE.Scene) => {
   pointLight.castShadow = true;
   scene.add(pointLight);
 
-  new RGBELoader()
-    .setPath("/models/")
-    .load("char_enviorment.hdr", function (texture) {
-      texture.mapping = THREE.EquirectangularReflectionMapping;
-      scene.environment = texture;
-      scene.environmentIntensity = 0;
-      scene.environmentRotation.set(5.76, 85.85, 1);
-    });
+  // Sur tablette et telephone, carte d'environnement reduite (512 x 256,
+  // 28 Ko au lieu de 2000 x 1000, 290 Ko) : son decodage se fait en
+  // JavaScript et bloquait le fil principal pres d'une demi-seconde.
+  const envMap =
+    window.innerWidth <= 1024
+      ? "char_enviorment_mobile.hdr"
+      : "char_enviorment.hdr";
+
+  // Promesse resolue quand la carte d'environnement est en place : les
+  // shaders du personnage doivent etre compiles APRES, sinon ils sont
+  // recompiles au premier rendu (gros blocage sur telephone).
+  const envReady = new Promise<void>((resolve) => {
+    new RGBELoader().setPath("/models/").load(
+      envMap,
+      (texture) => {
+        texture.mapping = THREE.EquirectangularReflectionMapping;
+        scene.environment = texture;
+        scene.environmentIntensity = 0;
+        scene.environmentRotation.set(5.76, 85.85, 1);
+        resolve();
+      },
+      undefined,
+      () => resolve()
+    );
+  });
 
   function setPointLight(screenLight: any) {
     if (screenLight.material.opacity > 0.9) {
@@ -55,7 +72,7 @@ const setLighting = (scene: THREE.Scene) => {
     });
   }
 
-  return { setPointLight, turnOnLights };
+  return { setPointLight, turnOnLights, envReady };
 };
 
 export default setLighting;

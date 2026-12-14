@@ -5,26 +5,16 @@
  * acceleration materielle desactivee...), le site affiche une image fixe de
  * l'avatar a la place de la scene 3D. Jamais de photo.
  */
-let cached: boolean | null = null;
-
+/**
+ * Test volontairement leger : creer un contexte WebGL juste pour verifier
+ * coute cher sur un telephone d'entree de gamme. Si l'API existe mais que la
+ * creation du rendu echoue, la scene 3D bascule elle-meme sur l'image fixe.
+ */
 export function hasWebGL(): boolean {
-  if (cached !== null) return cached;
-  try {
-    const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl2") ||
-      canvas.getContext("webgl") ||
-      canvas.getContext("experimental-webgl");
-    cached = Boolean(gl);
-    // Libere le contexte de test : le nombre de contextes WebGL est limite.
-    const lose = (gl as WebGLRenderingContext | null)?.getExtension(
-      "WEBGL_lose_context"
-    );
-    lose?.loseContext();
-  } catch {
-    cached = false;
-  }
-  return cached;
+  return (
+    typeof window !== "undefined" &&
+    ("WebGL2RenderingContext" in window || "WebGLRenderingContext" in window)
+  );
 }
 
 /** Image fixe de l'avatar, utilisee quand la 3D est indisponible. */

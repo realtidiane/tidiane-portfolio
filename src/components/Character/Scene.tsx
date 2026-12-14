@@ -46,7 +46,7 @@ const Scene = () => {
       }
       renderer.setSize(container.width, container.height);
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isSmallScreen ? 1.5 : 2)
+        Math.min(window.devicePixelRatio, isSmallScreen ? 1.25 : 2)
       );
       const onContextLost = (event: Event) => {
         event.preventDefault();
@@ -80,7 +80,7 @@ const Scene = () => {
       let character3d: THREE.Object3D | null = null;
       let frameId = 0;
 
-      loadCharacter().then((gltf) => {
+      loadCharacter(light.envReady).then((gltf) => {
         if (gltf) {
           const animations = setAnimations(gltf);
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
@@ -137,8 +137,35 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
-      const animate = () => {
+      // On ne dessine que lorsque l'avatar est a l'ecran et l'onglet actif :
+      // sur telephone, la scene ne consomme plus rien une fois depassee.
+      let onScreen = true;
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          onScreen = entry.isIntersecting;
+        },
+        { threshold: 0 }
+      );
+      visibilityObserver.observe(canvasDiv.current);
+
+      // Sur petit ecran, 30 images/s suffisent pour l'animation de repos et
+      // menagent la batterie. Pendant l'ecran de chargement, qui couvre la
+      // scene, on ne dessine pas du tout.
+      const minFrameMs = isSmallScreen ? 1000 / 30 : 0;
+      let lastFrame = 0;
+      let warmedUp = false;
+
+      const animate = (now: number = performance.now()) => {
         frameId = requestAnimationFrame(animate);
+        const hiddenByLoader =
+          warmedUp && document.body.classList.contains("is-loading");
+        if (!onScreen || document.hidden || hiddenByLoader) {
+          clock.getDelta();
+          return;
+        }
+        if (minFrameMs && now - lastFrame < minFrameMs - 1) return;
+        lastFrame = now;
+        if (character3d) warmedUp = true;
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -160,6 +187,7 @@ const Scene = () => {
       return () => {
         clearTimeout(debounce);
         cancelAnimationFrame(frameId);
+        visibilityObserver.disconnect();
         scene.clear();
         renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
         renderer.dispose();

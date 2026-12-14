@@ -13,7 +13,7 @@ const setCharacter = (
   dracoLoader.setDecoderPath("/draco/");
   loader.setDRACOLoader(dracoLoader);
 
-  const loadCharacter = () => {
+  const loadCharacter = (envReady?: Promise<void>) => {
     return new Promise<GLTF | null>(async (resolve, reject) => {
       try {
         const encryptedBlob = await decryptFile(
@@ -27,7 +27,8 @@ const setCharacter = (
           blobUrl,
           async (gltf) => {
             character = gltf.scene;
-            await renderer.compileAsync(character, camera, scene);
+            // Reglages des materiaux AVANT la compilation des shaders : changer
+            // la precision ensuite forcait une recompilation au premier rendu.
             character.traverse((child: any) => {
               if (child.isMesh) {
                 const mesh = child as THREE.Mesh;
@@ -39,6 +40,8 @@ const setCharacter = (
                 }
               }
             });
+            if (envReady) await envReady;
+            await renderer.compileAsync(character, camera, scene);
             resolve(gltf);
             setCharTimeline(character, camera);
             setAllTimeline();

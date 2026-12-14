@@ -1,5 +1,5 @@
 :root {
-  font-family: "Geist", sans-serif;
+  font-family: "Geist Variable", "Geist", sans-serif;
 
   font-optical-sizing: auto;
   font-style: normal;
@@ -28,7 +28,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Geist", sans-serif;
+  font-family: "Geist Variable", "Geist", sans-serif;
 }
 
 /* Le scroll n'est bloque que pendant l'ecran de chargement (classe posee

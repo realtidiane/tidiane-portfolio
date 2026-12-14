@@ -3,6 +3,8 @@ import gsap from "gsap";
 import { lenis } from "../Navbar";
 
 export function initialFX() {
+  // Le flou anime chaque lettre : couteux sur telephone, on s'en passe.
+  const blur = window.innerWidth > 1024 ? "blur(5px)" : "blur(0px)";
   document.body.style.overflowY = "auto";
   if (lenis) {
     lenis.start();
@@ -22,7 +24,7 @@ export function initialFX() {
   });
   gsap.fromTo(
     landingText.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 80, filter: blur },
     {
       opacity: 1,
       duration: 1.2,
@@ -39,7 +41,7 @@ export function initialFX() {
   var landingText2 = new TextSplitter(".landing-h2-info", TextProps);
   gsap.fromTo(
     landingText2.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 80, filter: blur },
     {
       opacity: 1,
       duration: 1.2,
