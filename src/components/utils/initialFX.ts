@@ -1,6 +1,7 @@
 import { TextSplitter } from "../../utils/textSplitter";
 import gsap from "gsap";
 import { lenis } from "../Navbar";
+import { prefersReducedMotion } from "../../utils/motion";
 
 export function initialFX() {
   // Le flou anime chaque lettre : couteux sur telephone, on s'en passe.
@@ -10,6 +11,13 @@ export function initialFX() {
     lenis.start();
   }
   document.getElementsByTagName("main")[0].classList.add("main-active");
+
+  // Animations reduites : tout s'affiche d'un coup, sans lettres animees.
+  if (prefersReducedMotion()) {
+    gsap.set("body", { backgroundColor: "#0b080c" });
+    gsap.set([".header", ".icons-section", ".nav-fade", ".landing-info-h2"], { opacity: 1 });
+    return;
+  }
   gsap.to("body", {
     backgroundColor: "#0b080c",
     duration: 0.5,
@@ -81,7 +89,7 @@ export function initialFX() {
 
   // Boucle decorative des accroches : ordinateur uniquement (sur telephone,
   // les lettres sortaient de leur ligne et se chevauchaient).
-  if (window.innerWidth > 1024) {
+  if (window.innerWidth > 1024 && !prefersReducedMotion()) {
     LoopText(landingText2, landingText3);
     LoopText(landingText4, landingText5);
   }

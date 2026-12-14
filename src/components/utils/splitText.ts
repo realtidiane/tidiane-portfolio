@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TextSplitter } from "../../utils/textSplitter";
+import { prefersReducedMotion } from "../../utils/motion";
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
@@ -12,6 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
   if (window.innerWidth < 900) return;
+  // Animations reduites : le texte s'affiche directement, sans decoupage.
+  if (prefersReducedMotion()) return;
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
 

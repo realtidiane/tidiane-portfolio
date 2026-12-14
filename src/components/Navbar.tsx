@@ -4,6 +4,7 @@ import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import Lenis from "lenis";
 import "./styles/Navbar.css";
+import { prefersReducedMotion } from "../utils/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 export let lenis: Lenis | null = null;
@@ -34,7 +35,8 @@ const Navbar = () => {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
-      smoothWheel: true,
+      // Animations reduites : defilement natif, sans inertie.
+      smoothWheel: !prefersReducedMotion(),
       wheelMultiplier: 1.7,
       touchMultiplier: 2,
       infinite: false,

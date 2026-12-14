@@ -61,6 +61,9 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
+      <a href="#about" className="skip-link">
+        Aller au contenu
+      </a>
       <Cursor />
       <Navbar />
       <SocialIcons />
