@@ -1,17 +1,51 @@
+import { useEffect, useRef } from "react";
 import "./styles/TechStackNew.css";
-import { toolCategories } from "../data/tools";
+import { toolRows } from "../data/tools";
+import { prefersReducedMotion } from "../utils/motion";
 
 const FALLBACK_ICON =
   "https://api.iconify.design/mdi/shield-bug-outline.svg?color=%23c2a4ff";
 
 /**
- * "Outils utilises" : les outils que j'ai deja utilises, groupes par
- * categorie. Pas de liens vers les sites officiels (ils faisaient quitter
- * le site). Sur telephone, chaque categorie defile horizontalement.
+ * "Outils utilises" : pyramide inversee d'icones sur fond video.
+ * Pas de liens vers les sites officiels (ils faisaient quitter le site).
+ * La video ne se charge et ne joue que lorsque la section est a l'ecran.
  */
 const TechStackNew = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion()) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="techstack-new" aria-labelledby="tools-title">
+      <div className="techstack-video-container" aria-hidden="true">
+        <video
+          ref={videoRef}
+          loop
+          muted
+          playsInline
+          preload="none"
+          className="techstack-video"
+          src="/video/video.webm"
+        />
+        <div className="techstack-overlay"></div>
+      </div>
+
       <div className="techstack-content">
         <h2 id="tools-title">Outils utilisés</h2>
         <p className="techstack-intro">
@@ -19,23 +53,17 @@ const TechStackNew = () => {
           sur mes projets.
         </p>
 
-        <div className="techstack-groups">
-          {toolCategories.map((category) => (
-            <div className="techstack-group" key={category.title}>
-              <h3>{category.title}</h3>
-              <ul
-                className="techstack-row"
-                aria-label={category.title}
-                tabIndex={0}
-                data-lenis-prevent-horizontal
-              >
-                {category.tools.map((tool) => (
-                  <li key={tool.name} className="techstack-item">
+        <ul className="techstack-pyramid">
+          {toolRows.map((row, rowIndex) => (
+            <li key={rowIndex} className="techstack-row-wrap">
+              <ul className="techstack-row">
+                {row.map((tool) => (
+                  <li key={tool.name} className="techstack-item" title={tool.name}>
                     <img
                       src={tool.icon}
                       alt=""
-                      width={32}
-                      height={32}
+                      width={30}
+                      height={30}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
@@ -46,9 +74,9 @@ const TechStackNew = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

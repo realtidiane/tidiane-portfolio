@@ -231,60 +231,6 @@
   letter-spacing: 2px;
 }
 
-/* Boutons du premier ecran : projets et CV, visibles sans defiler. */
-.landing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-  opacity: 0;
-  animation: fadeIn 0.8s 1.4s forwards;
-}
-
-.main-body:not(.main-active) .landing-actions {
-  animation-play-state: paused;
-}
-
-.landing-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.landing-btn-primary {
-  background: var(--accentColor);
-  color: #0b080c;
-  border: 1px solid var(--accentColor);
-}
-
-.landing-btn-primary:hover {
-  background: #d9ccff;
-  color: #0b080c;
-}
-
-.landing-btn-secondary {
-  color: #f3eefa;
-  border: 1px solid rgba(194, 164, 255, 0.55);
-  background: rgba(11, 8, 12, 0.6);
-}
-
-.landing-btn-secondary:hover {
-  border-color: var(--accentColor);
-  color: #fff;
-}
-
-.landing-btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
 
 .landing-intro h1 {
   margin: 0;
@@ -554,15 +500,6 @@ h2.landing-info-h2 {
     line-height: 36px;
   }
 
-  .landing-actions {
-    justify-content: center;
-    margin-top: 16px;
-  }
-
-  .landing-btn {
-    font-size: 15px;
-    padding: 10px 18px;
-  }
 
   .character-model {
     height: 72vh;

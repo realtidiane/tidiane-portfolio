@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import Lenis from "lenis";
 import "./styles/Navbar.css";
 import { prefersReducedMotion } from "../utils/motion";
+import { config } from "../config";
 
 gsap.registerPlugin(ScrollTrigger);
 export let lenis: Lenis | null = null;
@@ -116,6 +117,18 @@ const Navbar = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={config.cv}
+                className="nav-cv"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="CV (PDF, nouvel onglet)"
+                onClick={() => setMenuOpen(false)}
+              >
+                <HoverLinks text="CV" />
+              </a>
+            </li>
           </ul>
         </nav>
       </header>

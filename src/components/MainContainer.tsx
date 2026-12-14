@@ -9,7 +9,6 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import TechStackNew from "./TechStackNew";
-import CallToAction from "./CallToAction";
 import setSplitText from "./utils/splitText";
 import { hasWebGL } from "../utils/webgl";
 import AvatarFallback from "./Character/AvatarFallback";
@@ -75,7 +74,6 @@ const MainContainer = ({ children }: PropsWithChildren) => {
         <Career />
         <Work />
         <TechStackNew />
-        <CallToAction />
         <Contact />
       </div>
     </div>

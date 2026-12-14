@@ -17,7 +17,7 @@ export const config = {
         title: "À propos",
         paragraphs: [
             "Diplômé d'une Licence en Télécoms et Réseaux, option Cybersécurité (EC2LT), je poursuis un Master en cybersécurité à Swiss UMEF et termine une Licence 3 en Informatique et Développement d'Applications à l'UNCHK.",
-            "Je travaille entre la cybersécurité et le développement fullstack : tests d'intrusion, supervision et détection (Wazuh), audit selon ISO 27005, et applications web en React, Node.js et FastAPI.",
+            "Je travaille sur trois volets : les réseaux et télécoms, la cybersécurité et le développement. Je déploie et sécurise des réseaux et des serveurs, j'audite et surveille leur sécurité, et je développe des applications web et mobiles.",
             "J'apprends beaucoup par moi-même, surtout en forensique et en reverse engineering, et je cherche des projets concrets pour progresser."
         ]
     },
@@ -57,7 +57,6 @@ export const config = {
         email: "tidianepro.sn@gmail.com",
         github: "https://github.com/realtidiane",
         linkedin: "https://www.linkedin.com/in/cheikh-tidiane-sy",
-        phone: "+221 78 385 67 64",
         // Numero au format international, sans "+" ni espaces (convention wa.me).
         whatsapp: "221783856764",
         // Message pre-rempli dans la discussion WhatsApp.
@@ -65,18 +64,23 @@ export const config = {
             "Bonjour Tidiane, je vous contacte depuis votre portfolio.",
         website: "https://tidiane-portfolio.vercel.app"
     },
-    skills: {
-        develop: {
-            title: "DÉVELOPPEMENT FULLSTACK",
-            description: "Applications web",
-            details: "Applications web en React et TypeScript côté interface, Node.js et FastAPI côté serveur, avec PostgreSQL ou MySQL. Conteneurs Docker et automatisation avec Ansible.",
-            tools: ["React", "TypeScript", "Node.js", "FastAPI", "Python", "PostgreSQL", "MySQL", "Docker", "Ansible", "Git"]
+    // "Ce que je fais" : trois domaines, sans liste d'outils (ils sont dans
+    // la section "Outils utilises").
+    skills: [
+        {
+            title: "RÉSEAUX & TÉLÉCOMS",
+            description: "Infrastructures, systèmes, téléphonie",
+            details: "Conception et déploiement de réseaux locaux et d'accès distants, administration de serveurs Windows et Linux, virtualisation en haute disponibilité, téléphonie sur IP et supervision du réseau."
         },
-        secure: {
+        {
             title: "CYBERSÉCURITÉ",
             description: "Tests d'intrusion, détection, audit",
-            details: "Tests d'intrusion (Nmap, Burp Suite, Metasploit), supervision et détection avec Wazuh, analyse avec YARA et Volatility, audit selon ISO 27005. Notions de reverse engineering (Ghidra, Frida).",
-            tools: ["Kali Linux", "Nmap", "Burp Suite", "Metasploit", "Wazuh", "YARA", "Volatility", "ISO 27005", "Ghidra", "Frida"]
+            details: "Tests d'intrusion, sécurisation des réseaux et des services web, supervision et détection d'incidents, analyse forensique et audit de sécurité selon les normes. Notions de reverse engineering."
+        },
+        {
+            title: "DÉVELOPPEMENT FULLSTACK",
+            description: "Applications web et mobiles",
+            details: "Applications web et mobiles de bout en bout : interfaces, API, échanges en temps réel, bases de données et automatisation du déploiement."
         }
-    }
+    ]
 };

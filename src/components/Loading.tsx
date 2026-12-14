@@ -67,10 +67,10 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
+            <span>&nbsp; Réseaux & Télécoms &nbsp;</span>{" "}
             <span>&nbsp; Cybersécurité &nbsp;</span>{" "}
-            <span>&nbsp; Développement Fullstack &nbsp;</span>
-            <span>&nbsp; Cybersécurité &nbsp;</span>{" "}
-            <span>&nbsp; Développement Fullstack &nbsp;</span>
+            <span>&nbsp; Développement Fullstack &nbsp;</span>{" "}
+            <span>&nbsp; Réseaux & Télécoms &nbsp;</span>
           </Marquee>
         </div>
         <div

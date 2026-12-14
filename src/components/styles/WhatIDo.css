@@ -21,8 +21,13 @@
 }
 
 .what-box h2 {
-  font-size: calc(4vw + 25px);
-  line-height: calc(4vw + 20px);
+  /* "Ce que je fais" est plus long que "What I do" : taille reduite pour
+     ne pas passer sous l'avatar. */
+  font-size: calc(2.6vw + 22px);
+  line-height: calc(2.6vw + 20px);
+  /* Force deux lignes ("Ce que / je fais") : le decoupage lettre par
+     lettre de l'animation supprime le retour a la ligne du balisage. */
+  max-width: 4.6em;
   font-weight: 600;
   margin-right: 10%;
   margin-bottom: 100px;
@@ -38,7 +43,7 @@
 
 .what-box-in {
   flex-direction: column;
-  height: 500px;
+  height: 600px;
   margin-left: 200px;
   position: relative;
   display: flex;
@@ -46,8 +51,8 @@
 
 .what-content {
   width: 450px;
-  height: 33%;
-  min-height: 50%;
+  height: 25%;
+  min-height: 33.33%;
   transition: 0.5s;
   /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
   position: relative;
@@ -57,19 +62,19 @@
 
 .what-noTouch:hover,
 .what-content-active {
-  min-height: 67%;
+  min-height: 50%;
   padding: 40px 50px;
 }
 
 .what-noTouch:hover~.what-content,
 .what-box-in:hover .what-noTouch:not(:hover),
 .what-content.what-sibling {
-  min-height: 33%;
+  min-height: 25%;
   padding: 10px 50px;
 }
 
 .what-content h3 {
-  font-size: 35px;
+  font-size: 28px;
   letter-spacing: 1px;
   margin: 0;
 }
@@ -224,7 +229,7 @@
 }
 
 .what-border2 svg {
-  height: 500px;
+  height: 600px;
   top: 50%;
   transform: translateY(-50%);
   position: absolute;
@@ -283,7 +288,7 @@
   }
 
   .what-box-in {
-    height: 400px;
+    height: 520px;
   }
 
   .what-content h3 {
@@ -333,7 +338,7 @@
   }
 
   .what-box-in {
-    height: 500px;
+    height: 600px;
     margin-left: -50px;
   }
 
@@ -348,14 +353,14 @@
 
   .what-noTouch:hover,
   .what-content-active {
-    min-height: 67%;
+    min-height: 50%;
     padding: 50px;
   }
 
   .what-noTouch:hover~.what-content,
   .what-box-in:hover .what-noTouch:not(:hover),
   .what-content.what-sibling {
-    min-height: 33%;
+    min-height: 25%;
     padding: 10px 50px;
   }
 }

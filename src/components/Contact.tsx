@@ -69,11 +69,6 @@ const Contact = () => {
               </a>
             </p>
             <p>
-              <a href={`tel:${config.contact.phone}`} data-cursor="disable">
-                {config.contact.phone}
-              </a>
-            </p>
-            <p>
               <a
                 href={`https://wa.me/${config.contact.whatsapp}`}
                 target="_blank"

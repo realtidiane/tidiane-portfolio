@@ -1,31 +1,83 @@
-/* Outils utilises : categories en grille (ordinateur), lignes defilantes
-   (telephone). */
 .techstack-new {
   position: relative;
   width: 100%;
-  padding: 120px 0 100px;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(194, 164, 255, 0.1) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(127, 64, 255, 0.1) 0%, transparent 45%),
-    var(--backgroundColor);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  padding: 80px 0;
 }
 
+/* Video Background */
+.techstack-video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.techstack-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark Overlay */
+.techstack-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* Top gradient fade - blends with Work section above */
+.techstack-video-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom gradient fade - blends with Contact section below */
+.techstack-video-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Content */
 .techstack-content {
   position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
+  padding: 0 20px;
 }
 
 .techstack-content h2 {
-  font-size: 64px;
-  line-height: 1.1;
+  font-size: 70px;
   text-align: center;
   font-weight: 400;
-  margin: 0 0 16px;
+  text-transform: uppercase;
+  margin-bottom: 50px;
   background: linear-gradient(180deg, #ffffff 0%, #c2a4ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
@@ -33,141 +85,231 @@
   color: transparent;
 }
 
-.techstack-intro {
-  text-align: center;
-  margin: 0 auto 56px;
-  max-width: 560px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #cfc6d8;
-}
-
-.techstack-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 28px 24px;
-}
-
-.techstack-group h3 {
-  margin: 0 0 12px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--accentColor);
-}
-
-.techstack-row {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Pyramid Container */
+.techstack-pyramid {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Each Row */
+.techstack-row {
+  display: flex;
+  justify-content: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
-.techstack-row:focus-visible {
-  outline: 2px solid var(--accentColor);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
+/* Tech Item */
 .techstack-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  width: 78px;
-  min-height: 78px;
-  padding: 10px 4px;
-  box-sizing: border-box;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  width: 55px;
+  height: 68px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  cursor: default;
+}
+
+.techstack-pyramid,
+.techstack-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.techstack-intro {
+  text-align: center;
+  margin: -30px auto 40px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e4dde9;
 }
 
 .techstack-item:hover {
+  transform: translateY(-6px) scale(1.08);
   background: rgba(194, 164, 255, 0.1);
-  border-color: rgba(194, 164, 255, 0.6);
+  border-color: var(--accentColor, #c2a4ff);
+  box-shadow: 0 8px 30px rgba(194, 164, 255, 0.25);
 }
 
 .techstack-item img {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
+  filter: grayscale(100%) contrast(1.2) brightness(1.5);
+  opacity: 0.85;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.techstack-item:hover img {
+  filter: none;
+  opacity: 1;
 }
 
 .techstack-item span {
-  font-size: 12px;
-  line-height: 1.2;
-  color: #e4dde9;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 5px;
   text-align: center;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50px;
+}
+
+.techstack-item:hover span {
+  color: #fff;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+  .techstack-content {
+    max-width: 950px;
+  }
+
+  .techstack-item {
+    width: 50px;
+    height: 62px;
+  }
+
+  .techstack-item img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .techstack-item span {
+    font-size: 9px;
+    max-width: 45px;
+  }
 }
 
 @media screen and (max-width: 900px) {
   .techstack-content h2 {
-    font-size: 44px;
-  }
-}
-
-/* Telephone : une ligne defilante par categorie, icones plus grandes et
-   nom en dessous. */
-@media screen and (max-width: 600px) {
-  .techstack-new {
-    padding: 80px 0 60px;
+    font-size: 50px;
+    margin-bottom: 35px;
   }
 
-  .techstack-content {
-    padding: 0;
-  }
-
-  .techstack-content h2,
-  .techstack-intro,
-  .techstack-group h3 {
-    padding: 0 20px;
-  }
-
-  .techstack-intro {
-    margin-bottom: 36px;
-  }
-
-  .techstack-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
+  .techstack-pyramid {
+    gap: 8px;
   }
 
   .techstack-row {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 20px;
-    padding: 2px 20px 8px;
-    gap: 12px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .techstack-row::-webkit-scrollbar {
-    display: none;
+    gap: 8px;
   }
 
   .techstack-item {
-    flex: 0 0 auto;
-    width: 88px;
-    min-height: 92px;
-    scroll-snap-align: start;
+    width: 45px;
+    height: 56px;
+    padding: 6px;
   }
 
   .techstack-item img {
-    width: 40px;
-    height: 40px;
+    width: 22px;
+    height: 22px;
   }
 
   .techstack-item span {
-    font-size: 13px;
+    font-size: 7px;
+    max-width: 42px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .techstack-content h2 {
+    font-size: 36px;
+  }
+
+  .techstack-pyramid {
+    gap: 6px;
+  }
+
+  .techstack-row {
+    gap: 6px;
+  }
+
+  .techstack-item {
+    width: 40px;
+    height: 50px;
+    padding: 5px;
+    border-radius: 8px;
+  }
+
+  .techstack-item img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .techstack-item span {
+    font-size: 6px;
+    max-width: 38px;
+    margin-top: 3px;
+  }
+}
+/* Telephone : 6 icones par ligne au plus ; les rangees se replient en
+   gardant la forme de pyramide inversee (de plus en plus courtes). */
+@media screen and (max-width: 600px) {
+  .techstack-new {
+    padding: 70px 0;
+  }
+
+  .techstack-content {
+    padding: 0 8px;
+  }
+
+  .techstack-intro {
+    margin: -20px auto 28px;
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .techstack-pyramid,
+  .techstack-row {
+    gap: 6px;
+  }
+
+  .techstack-row {
+    max-width: 354px;
+    margin: 0 auto;
+  }
+
+  .techstack-item {
+    width: 54px;
+    height: 62px;
+    padding: 5px 3px;
+    border-radius: 9px;
+  }
+
+  .techstack-item img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .techstack-item span {
+    font-size: 9px;
+    max-width: 50px;
+    margin-top: 4px;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .techstack-item {
+    width: 58px;
+    height: 68px;
+  }
+
+  .techstack-item span {
+    font-size: 9px;
+    max-width: 54px;
   }
 }

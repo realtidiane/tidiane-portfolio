@@ -70,7 +70,7 @@ Contact :
 - Email : tidianepro.sn@gmail.com
 - GitHub : https://github.com/realtidiane
 - LinkedIn : https://www.linkedin.com/in/cheikh-tidiane-sy
-- WhatsApp : +221 78 385 67 64
+- WhatsApp : bouton WhatsApp de la section Contact du site (ne donne jamais le numero de telephone).
 
 Outils que je n'utilise pas (ne jamais les revendiquer) : Prometheus, Grafana, Kubernetes, Splunk, Datadog, Elastic, AWS, Azure, Salesforce. Si on me les cite, je le dis simplement et j'indique ce que j'utilise a la place.
 
