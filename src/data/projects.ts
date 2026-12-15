@@ -115,6 +115,33 @@ export const projects: Project[] = [
     statut: "démo hors ligne",
   },
   {
+    // Ajouté à ma demande en décembre 2026, contenu tiré du dépôt GitHub.
+    slug: "ren-ussd-sms",
+    titre: "REN · Paiement USSD et SMS",
+    categorie: "Télécoms · Développement",
+    resume: "Paiement des factures d'eau par USSD (*123#) et mobile money, avec SMS de confirmation et rapprochement journalier.",
+    probleme:
+      "Payer sa facture d'eau avec n'importe quel téléphone, sans se déplacer au guichet. Le paiement par USSD et mobile money doit pourtant résister aux coupures du réseau et aux réponses en retard ou en double du fournisseur, sans jamais perdre un paiement ni débiter deux fois la même facture.",
+    role:
+      "Conception et réalisation de la plateforme pour une régie des eaux fictive : menu USSD *123# en français et en wolof (paiement en 5 écrans au plus, reprise après une coupure), fournisseur mobile money simulé en HTTP réel avec webhooks signés, machine à états et idempotence imposées par la base de données, SMS de confirmation par file d'attente, rapprochement journalier et back-office en trois rôles. Paiements, SMS et opérateurs sont simulés.",
+    stack: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Redis", "React", "Tailwind CSS", "Docker", "nginx", "k6"],
+    resultats: [
+      "200 sessions USSD simultanées (k6) : 0 % d'erreur, écran final de paiement en 244 ms (p95) et aucun double paiement au contrôle SQL",
+      "10 requêtes de paiement identiques envoyées en parallèle donnent un seul paiement, garanti par la base",
+      "Rapprochement automatique chaque soir : 7 types d'écarts avec le relevé du fournisseur, classés par gravité",
+      "57 tests automatisés, dont 42 de bout en bout avec PostgreSQL et Redis réels",
+    ],
+    captures: [
+      { src: "/projets/ren-ussd-sms/simulateur-ussd.webp", legende: "Simulateur USSD : paiement d'une facture par Wave, de l'identification au reçu" },
+      { src: "/projets/ren-ussd-sms/tableau-de-bord.webp", legende: "Tableau de bord : encaissements, taux de réussite, paiements par jour et par opérateur" },
+      { src: "/projets/ren-ussd-sms/detail-paiement.webp", legende: "Détail d'un paiement : machine à états, historique des événements et SMS envoyé" },
+      { src: "/projets/ren-ussd-sms/rapprochement.webp", legende: "Rapprochement journalier avec le relevé du fournisseur mobile money" },
+      { src: "/projets/ren-ussd-sms/centre-de-simulation.webp", legende: "Centre de simulation : pannes, délais et webhooks dupliqués ou perdus, à la demande" },
+    ],
+    liens: { github: "https://github.com/realtidiane/ren-ussd-sms" },
+    statut: "démo hors ligne",
+  },
+  {
     slug: "senegram",
     titre: "Senegram",
     categorie: "Développement",
