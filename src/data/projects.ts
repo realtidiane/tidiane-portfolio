@@ -142,6 +142,34 @@ export const projects: Project[] = [
     statut: "démo hors ligne",
   },
   {
+    // Ajouté à ma demande en décembre 2026, contenu tiré du dépôt GitHub.
+    slug: "bouclier",
+    titre: "Bouclier · Anti-arnaques Mobile Money",
+    categorie: "Cybersécurité · Intelligence artificielle",
+    resume: "Assistant anti-arnaques Mobile Money en français et en wolof : il analyse un message ou un lien et explique le risque.",
+    probleme:
+      "Faux agents Wave ou Orange Money, faux gains, demandes de code secret : les arnaques Mobile Money visent souvent des personnes peu familières du numérique, qui reçoivent ces messages en français comme en wolof. Il leur faut un moyen simple de vérifier avant de répondre, sans que leurs messages soient conservés.",
+    role:
+      "Conception et réalisation pour un client fictif : catalogue de 12 arnaques, jeu de 3 071 messages synthétiques découpé par gabarit, moteur hybride (règles explicables, TF-IDF et régression logistique), vérificateur de liens qui ne les ouvre jamais, interface React en français et en wolof avec lecture audio, bot Telegram et API FastAPI. Confidentialité dès la conception : aucun message conservé, partage d'exemples seulement avec consentement et après anonymisation.",
+    stack: ["Python", "FastAPI", "scikit-learn", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "Docker", "nginx", "Telegram"],
+    resultats: [
+      "Sur le jeu de test synthétique : 97,8 % des arnaques repérées, 1,6 % des messages légitimes classés à risque élevé",
+      "Environ 2,4 ms d'analyse par message, en français, en wolof ou dans un mélange des deux",
+      "Liens analysés sans jamais être ouverts : imitation de marques, homoglyphes, extensions suspectes",
+      "78 tests automatisés, dont l'absence de tout message analysé dans la base et dans les journaux",
+    ],
+    captures: [
+      { src: "/projets/bouclier/analyse-message.webp", legende: "Analyse d'un faux message du service client Wave : risque élevé, raisons et bons réflexes" },
+      { src: "/projets/bouclier/accueil.webp", legende: "Accueil : coller un message ou un lien pour le vérifier avant de répondre" },
+      { src: "/projets/bouclier/verification-lien.webp", legende: "Vérification d'un lien imitant Wave, sans jamais l'ouvrir" },
+      { src: "/projets/bouclier/tableau-de-bord.webp", legende: "Tableau de bord : compteurs anonymes, jamais le contenu des messages" },
+      { src: "/projets/bouclier/catalogue.webp", legende: "Catalogue des 12 arnaques Mobile Money les plus courantes" },
+      { src: "/projets/bouclier/accueil-wolof.webp", legende: "Interface en wolof (traductions à faire relire par un locuteur natif)" },
+    ],
+    liens: { github: "https://github.com/realtidiane/Bouclier-Anti-Arnaques" },
+    statut: "démo hors ligne",
+  },
+  {
     slug: "senegram",
     titre: "Senegram",
     categorie: "Développement",
