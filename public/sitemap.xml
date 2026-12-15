@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tidiane-portfolio.vercel.app/</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets</loc></url>
+  <url><loc>https://tidiane-portfolio.vercel.app/projets/signaliic</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets/senegram</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets/laboratoire-siem-wazuh</loc></url>
   <url><loc>https://tidiane-portfolio.vercel.app/projets/analyse-forensique-volatility</loc></url>

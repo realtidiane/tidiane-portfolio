@@ -59,6 +59,35 @@ const capture = (slug: string) => ({
 
 export const projects: Project[] = [
   {
+    // Absent du CV de décembre 2026 : ajouté à ma demande, contenu tiré du dépôt GitHub.
+    slug: "signaliic",
+    titre: "SignalIIC",
+    categorie: "Développement · Sécurité",
+    resume: "Plateforme de déclaration des incidents de cybersécurité qui fait respecter le délai légal de 24 heures.",
+    probleme:
+      "La loi n° 2026-20 impose aux exploitants d'infrastructures d'information critiques de déclarer sans délai un incident grave et d'en transmettre les informations sous 24 heures. Par courriel et par téléphone, les déclarations arrivent incomplètes, personne ne suit le délai et rien ne prouve qui a validé quoi.",
+    role:
+      "Conception et réalisation de l'application complète : assistant de déclaration en 6 étapes, circuit de validation par le RSSI, compte à rebours de 24 heures avec rappels et escalade, export PDF du dossier et tableau de bord. Sécurité prise en compte dès la conception : modèle de menaces STRIDE, traçabilité OWASP ASVS niveau 2, double authentification obligatoire, cloisonnement entre organisations et journal d'audit chaîné. Déploiement en conteneurs Docker durcis.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "Docker", "nginx", "ClamAV"],
+    resultats: [
+      "90 tests automatisés, dont le cloisonnement entre organisations vérifié sur toutes les routes et pour chaque rôle",
+      "Rappels à H+4, H+12 et H+20, escalade vers le RSSI et alerte de dépassement, testés avec une horloge simulée",
+      "Journal d'audit chaîné (HMAC-SHA256) avec export signé (Ed25519) qui révèle toute altération",
+      "Pièces jointes vérifiées sur leur contenu réel, analysées par ClamAV et chiffrées (AES-256-GCM)",
+    ],
+    captures: [
+      { src: "/projets/signaliic/tableau-de-bord.webp", legende: "Tableau de bord : incidents, gravité, statuts et échéances à traiter" },
+      { src: "/projets/signaliic/assistant-declaration.webp", legende: "Assistant de déclaration : récapitulatif avant l'envoi au RSSI" },
+      { src: "/projets/signaliic/fiche-incident.webp", legende: "Fiche d'un incident transmis au CERT dans le délai, avec son historique" },
+      { src: "/projets/signaliic/journal-audit.webp", legende: "Journal d'audit : chaque entrée est liée à la précédente par son empreinte" },
+      { src: "/projets/signaliic/mode-sombre.webp", legende: "Tableau de bord en mode sombre" },
+    ],
+    liens: {
+      github: "https://github.com/realtidiane/SIGNALIIC",
+    },
+    statut: "démo hors ligne",
+  },
+  {
     slug: "senegram",
     titre: "Senegram",
     categorie: "Développement",

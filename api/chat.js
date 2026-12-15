@@ -55,6 +55,7 @@ Ce que je fais :
 - Centres d'interet : cybersecurite offensive et CTF, reverse engineering, IA appliquee a la securite, gaming.
 
 Projets :
+- SignalIIC : plateforme web de declaration des incidents de cybersecurite pour les exploitants d'infrastructures d'information critiques, concue autour du delai de 24 heures de la loi senegalaise n° 2026-20. Assistant de declaration, validation par le RSSI, rappels H+4/H+12/H+20 et escalade, export PDF, tableau de bord. Securite des la conception : double authentification obligatoire, cloisonnement entre organisations, journal d'audit chaine et signe, pieces jointes analysees par ClamAV et chiffrees, 90 tests. React, TypeScript, Python (FastAPI), PostgreSQL, Docker. Code : github.com/realtidiane/SIGNALIIC. Pas de demo en ligne.
 - Senegram : messagerie web temps reel de type WhatsApp, projet de fin de Licence 3 (UNCHK) mene en equipe de six de mai a juillet 2026. React 18, Vite, Tailwind CSS, Node.js, Express, Socket.IO, MySQL 8, WebRTC (appels), JWT, mots de passe haches avec bcrypt. Code : github.com/realtidiane/senegram. La demo n'est plus en ligne.
 - Laboratoire SIEM Wazuh + YARA + LLM : agents Ubuntu et Windows ; reponse active ou YARA detecte un fichier malveillant et le supprime, puis l'alerte est enrichie par un LLM via OpenRouter.
 - Analyse forensique avec Volatility : dump memoire Windows compromis par Meterpreter (profil, psscan, netscan, hashdump, reconstitution du scenario, preuve preservee par hash).
