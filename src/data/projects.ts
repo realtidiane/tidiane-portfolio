@@ -59,7 +59,7 @@ const capture = (slug: string) => ({
 
 export const projects: Project[] = [
   {
-    // Absent du CV de décembre 2026 : ajouté à ma demande, contenu tiré du dépôt GitHub.
+    // Ajouté à ma demande en décembre 2026, contenu tiré du dépôt GitHub.
     slug: "signaliic",
     titre: "SignalIIC",
     categorie: "Développement · Sécurité",
@@ -85,6 +85,33 @@ export const projects: Project[] = [
     liens: {
       github: "https://github.com/realtidiane/SIGNALIIC",
     },
+    statut: "démo hors ligne",
+  },
+  {
+    // Ajouté à ma demande en décembre 2026, contenu tiré du dépôt GitHub.
+    slug: "simguard",
+    titre: "SIMGUARD AI",
+    categorie: "Télécoms · Intelligence artificielle",
+    resume: "Détection des SIM box qui détournent les appels internationaux, à partir des journaux d'appels.",
+    probleme:
+      "Une SIM box fait passer des appels internationaux pour des appels locaux : l'opérateur perd la taxe de terminaison et la qualité des appels se dégrade. Ces boîtiers se cachent parmi des millions d'enregistrements d'appels (CDR), et un signalement à tort pénalise un client honnête, comme un centre d'appels.",
+    role:
+      "Conception et réalisation de la plateforme pour un opérateur fictif : génération de 50 000 abonnés et de 6,7 millions de CDR synthétiques, 20 indicateurs quotidiens par SIM, règles métier configurables, Isolation Forest et modèle supervisé calibré, combinés en un score expliqué par SHAP. Interface d'investigation pour les analystes, import de CDR au format CSV et rapport PDF. Numéros et IMEI pseudonymisés dès l'entrée ; la plateforme alerte mais ne coupe jamais une ligne.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "scikit-learn", "SHAP", "pandas", "React", "TypeScript", "Tailwind CSS", "Docker"],
+    resultats: [
+      "Sur 50 000 abonnés synthétiques : 99 % des SIM box du jeu de test détectées, avec 88 % de précision",
+      "Données découpées par groupe de terminaux : aucun boîtier n'est à la fois appris et évalué",
+      "Un modèle trop faible n'est jamais activé : l'ancien reste en service et les alertes sont conservées",
+      "Au moins trois raisons lisibles par alerte, et 38 tests automatisés, dont l'absence de tout numéro en clair",
+    ],
+    captures: [
+      { src: "/projets/simguard/tableau-de-bord.webp", legende: "Tableau de bord : SIM suspectes, alertes critiques et taux de détection mesuré" },
+      { src: "/projets/simguard/alertes.webp", legende: "Alertes triées par score, avec niveau de risque et décision de l'analyste" },
+      { src: "/projets/simguard/fiche-sim.webp", legende: "Fiche SIM : score par détecteur, raisons lisibles et règles déclenchées" },
+      { src: "/projets/simguard/modeles.webp", legende: "Supervision des modèles : précision, rappel et faux positifs par jour" },
+      { src: "/projets/simguard/investigations.webp", legende: "Historique des décisions des analystes, qui servent au réentraînement" },
+    ],
+    liens: { github: "https://github.com/realtidiane/SIMGUARD" },
     statut: "démo hors ligne",
   },
   {
