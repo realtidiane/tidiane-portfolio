@@ -15,6 +15,8 @@ const ERROR_MESSAGES: Record<string, string> = {
     "Tu m'envoies beaucoup de messages d'un coup. Attends une minute et réessaie.",
   QUOTA_EXHAUSTED:
     "Le quota gratuit du chat est épuisé pour aujourd'hui. Reviens plus tard, ou écris-moi par e-mail.",
+  UPSTREAM_BUSY:
+    "Le service d'IA est très demandé en ce moment. Réessaie dans une minute.",
   NOT_CONFIGURED:
     "Le chat n'est pas encore configuré sur ce site. Tu peux m'écrire par e-mail en attendant.",
   INVALID_MESSAGES: "Message trop long. Essaie une question plus courte.",

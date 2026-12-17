@@ -16,12 +16,14 @@
  * ordinaire ; ce n'est pas une garantie stricte (voir README).
  */
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
-// Le free tier de Gemini est limite a 20 requetes/jour sur la famille
-// gemini-3.5/3.6-flash. Les modeles "lite" ont leur propre quota : on bascule
-// automatiquement dessus quand le quota du modele principal est epuise.
-const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
+// Modele principal : gemini-3.5-flash-lite, rapide (reflexion minimale par defaut)
+// et avec son propre quota gratuit. Le modele de secours prend le relais quand
+// le principal est sature (503), hors quota (429), introuvable, trop lent, ou
+// qu'il ne renvoie aucun texte. Les deux sont modifiables par variable d'env.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.6-flash';
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+const CALL_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS || 20000); // par appel
 
 // --- Limites -----------------------------------------------------------------
 const MAX_MESSAGES = 20; // historique envoye au modele
@@ -157,14 +159,22 @@ function toGeminiPayload(messages) {
             role: m.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: m.content }],
         })),
-        generationConfig: { temperature: 0.6, maxOutputTokens: 800 },
+        // La reflexion du modele compte dans maxOutputTokens : marge suffisante
+        // pour qu'une reponse ne soit pas vide ou coupee.
+        generationConfig: { temperature: 0.6, maxOutputTokens: 1536 },
     };
 }
 
 /** L'erreur de quota free tier est-elle la cause du refus ? */
 function isQuotaError(data) {
-    const message = data?.error?.message || '';
+    const message = `${data?.error?.status || ''} ${data?.error?.message || ''}`;
     return /quota|rate limit|resource_exhausted/i.test(message);
+}
+
+/** Le modele est-il sature ou indisponible pour le moment (a retenter ailleurs) ? */
+function isBusyError(status, data) {
+    const message = `${data?.error?.status || ''} ${data?.error?.message || ''}`;
+    return status === 500 || status === 503 || status === 504 || /unavailable|overloaded|high demand/i.test(message);
 }
 
 function extractText(data) {
@@ -205,33 +215,54 @@ export default async function handler(req, res) {
         return res.status(429).json({ error: 'RATE_LIMITED' });
     }
 
+    /** Un appel a un modele, borne dans le temps. Ne leve jamais d'exception. */
     const callGemini = async (model) => {
-        const response = await fetch(`${ENDPOINT}/${model}:generateContent`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-            body: JSON.stringify(toGeminiPayload(messages)),
-        });
-        return { response, data: await response.json().catch(() => ({})) };
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
+        try {
+            const response = await fetch(`${ENDPOINT}/${model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                body: JSON.stringify(toGeminiPayload(messages)),
+                signal: controller.signal,
+            });
+            const data = await response.json().catch(() => ({}));
+            const text = response.ok ? extractText(data) : '';
+            return { model, status: response.status, ok: response.ok && Boolean(text), data, text };
+        } catch (error) {
+            const timedOut = error?.name === 'AbortError';
+            return { model, status: timedOut ? 504 : 0, ok: false, data: {}, text: '', timedOut };
+        } finally {
+            clearTimeout(timer);
+        }
     };
 
+    const describe = (r) =>
+        r.timedOut ? `delai depasse (${CALL_TIMEOUT_MS} ms)` : `${r.status} ${r.data?.error?.message || (r.status === 200 ? 'reponse vide' : 'erreur reseau')}`;
+
     try {
-        let { response, data } = await callGemini(MODEL);
+        let result = await callGemini(MODEL);
 
-        // Quota du modele principal epuise -> modele de secours.
-        if (!response.ok && isQuotaError(data) && FALLBACK_MODEL && FALLBACK_MODEL !== MODEL) {
-            console.warn(`Quota epuise sur ${MODEL}, bascule sur ${FALLBACK_MODEL}`);
-            ({ response, data } = await callGemini(FALLBACK_MODEL));
+        // Principal sature, hors quota, introuvable, trop lent ou sans texte -> modele de secours.
+        if (!result.ok && FALLBACK_MODEL && FALLBACK_MODEL !== MODEL) {
+            console.warn(`Gemini ${MODEL} : ${describe(result)}. Bascule sur ${FALLBACK_MODEL}`);
+            result = await callGemini(FALLBACK_MODEL);
         }
 
-        if (!response.ok) {
-            console.error('Erreur Gemini', response.status, data?.error?.message);
-            const code = response.status === 429 || isQuotaError(data) ? 'QUOTA_EXHAUSTED' : 'UPSTREAM_ERROR';
-            return res.status(code === 'QUOTA_EXHAUSTED' ? 429 : 502).json({ error: code });
+        if (!result.ok) {
+            console.error(`Gemini ${result.model} : ${describe(result)}`);
+            if (result.status === 429 || isQuotaError(result.data)) {
+                return res.status(429).json({ error: 'QUOTA_EXHAUSTED' });
+            }
+            if (result.timedOut || isBusyError(result.status, result.data)) {
+                res.setHeader('Retry-After', '30');
+                return res.status(503).json({ error: 'UPSTREAM_BUSY' });
+            }
+            if (result.status === 200) return res.status(502).json({ error: 'EMPTY_RESPONSE' });
+            return res.status(502).json({ error: 'UPSTREAM_ERROR' });
         }
 
-        const text = extractText(data);
-        if (!text) return res.status(502).json({ error: 'EMPTY_RESPONSE' });
-        return res.status(200).json({ text });
+        return res.status(200).json({ text: result.text });
     } catch (error) {
         console.error('Erreur /api/chat :', error);
         return res.status(500).json({ error: 'INTERNAL_ERROR' });

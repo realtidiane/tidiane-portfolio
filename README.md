@@ -83,7 +83,7 @@ Vérifier aussi les métadonnées du PDF (auteur, commentaires, historique) et l
 - Ne jamais créer de variable `VITE_*` pour une clé : Vite la copie dans le JavaScript envoyé au navigateur.
 - Limites : 20 messages d'historique, 1 500 caractères par message, appels d'un autre domaine refusés, 8 requêtes par minute et 60 par jour pour une même adresse IP (variables `CHAT_RATE_PER_MINUTE`, `CHAT_RATE_PER_DAY`).
 - La limite par IP est gardée en mémoire par instance de fonction : elle freine un abus ordinaire, sans être une garantie stricte. Pour une limite stricte, il faudrait un stockage partagé (par exemple Upstash Redis via la Marketplace Vercel).
-- Le quota gratuit Gemini est limité : la fonction bascule sur `GEMINI_FALLBACK_MODEL` (par défaut `gemini-3.5-flash-lite`) quand le modèle principal est épuisé.
+- Modèle principal : `GEMINI_MODEL` (par défaut `gemini-3.5-flash-lite`, rapide et avec son propre quota gratuit). Si ce modèle est saturé (503), hors quota (429), introuvable, sans réponse ou plus lent que 20 s (`GEMINI_TIMEOUT_MS`), la fonction essaie `GEMINI_FALLBACK_MODEL` (par défaut `gemini-3.6-flash`). Si les deux échouent, le visiteur voit un message clair au lieu d'une attente sans fin.
 
 ---
 
