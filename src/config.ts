@@ -64,7 +64,7 @@ export const config = {
             "Bonjour Tidiane, je vous contacte depuis votre portfolio.",
         website: "https://tidiane-portfolio.vercel.app",
         // Adresse du blog. Vide : le lien "Blog" n'apparait pas dans le menu.
-        blog: ""
+        blog: "https://tidiane-blog.vercel.app"
     },
     // "Ce que je fais" : trois domaines, sans liste d'outils (ils sont dans
     // la section "Outils utilises").
