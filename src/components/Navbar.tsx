@@ -54,7 +54,10 @@ const Navbar = () => {
     requestAnimationFrame(raf);
 
     // Handle navigation links
-    let links = document.querySelectorAll(".header .nav-links a");
+    let links = document.querySelectorAll(
+      // Seulement les sections de la page : le CV et le blog sont de vrais liens.
+      ".header .nav-links a[data-href]"
+    );
     links.forEach((elem) => {
       let element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
@@ -117,6 +120,13 @@ const Navbar = () => {
                 </a>
               </li>
             ))}
+            {config.contact.blog && (
+              <li>
+                <a href={config.contact.blog} onClick={() => setMenuOpen(false)}>
+                  <HoverLinks text="BLOG" />
+                </a>
+              </li>
+            )}
             <li>
               <a
                 href={config.cv}
