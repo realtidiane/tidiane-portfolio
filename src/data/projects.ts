@@ -30,6 +30,7 @@ export type Project = {
     demo?: string; // vide si hors ligne
     video?: string; // demo YouTube ou Loom, si pas de demo en ligne
     rapport?: string; // PDF (/rapports/...) ou lien Google Drive / Docs
+    article?: string; // article du blog sur ce projet
   };
   statut?: "en ligne" | "démo hors ligne" | "en cours";
   /** Visuel de la carte en attendant une vraie capture (illustration). */
@@ -84,6 +85,7 @@ export const projects: Project[] = [
     ],
     liens: {
       github: "https://github.com/realtidiane/SIGNALIIC",
+      article: "https://tidiane-blog.vercel.app/articles/signaliic-declarer-un-incident/",
     },
     statut: "démo hors ligne",
   },
@@ -111,7 +113,10 @@ export const projects: Project[] = [
       { src: "/projets/simguard/modeles.webp", legende: "Supervision des modèles : précision, rappel et faux positifs par jour" },
       { src: "/projets/simguard/investigations.webp", legende: "Historique des décisions des analystes, qui servent au réentraînement" },
     ],
-    liens: { github: "https://github.com/realtidiane/SIMGUARD" },
+    liens: {
+      github: "https://github.com/realtidiane/SIMGUARD",
+      article: "https://tidiane-blog.vercel.app/articles/simguard-reperer-les-sim-box/",
+    },
     statut: "démo hors ligne",
   },
   {
@@ -136,9 +141,12 @@ export const projects: Project[] = [
       { src: "/projets/ren-ussd-sms/tableau-de-bord.webp", legende: "Tableau de bord : encaissements, taux de réussite, paiements par jour et par opérateur" },
       { src: "/projets/ren-ussd-sms/detail-paiement.webp", legende: "Détail d'un paiement : machine à états, historique des événements et SMS envoyé" },
       { src: "/projets/ren-ussd-sms/rapprochement.webp", legende: "Rapprochement journalier avec le relevé du fournisseur mobile money" },
-      { src: "/projets/ren-ussd-sms/centre-de-simulation.webp", legende: "Centre de simulation : pannes, délais et webhooks dupliqués ou perdus, à la demande" },
+      { src: "/projets/ren-ussd-sms/centre-de-simulation.webp", legende: "Centre de simulation : dix demandes identiques envoyées ensemble, un seul paiement créé" },
     ],
-    liens: { github: "https://github.com/realtidiane/ren-ussd-sms" },
+    liens: {
+      github: "https://github.com/realtidiane/ren-ussd-sms",
+      article: "https://tidiane-blog.vercel.app/articles/ren-payer-sans-double-paiement/",
+    },
     statut: "démo hors ligne",
   },
   {
@@ -166,7 +174,10 @@ export const projects: Project[] = [
       { src: "/projets/bouclier/tableau-de-bord.webp", legende: "Tableau de bord : compteurs anonymes, jamais le contenu des messages" },
       { src: "/projets/bouclier/catalogue.webp", legende: "Catalogue des 12 arnaques Mobile Money les plus courantes" },
     ],
-    liens: { github: "https://github.com/realtidiane/Bouclier-Anti-Arnaques" },
+    liens: {
+      github: "https://github.com/realtidiane/Bouclier-Anti-Arnaques",
+      article: "https://tidiane-blog.vercel.app/articles/faux-message-mobile-money/",
+    },
     statut: "démo hors ligne",
   },
   {
@@ -177,15 +188,22 @@ export const projects: Project[] = [
     probleme:
       "Projet de fin de Licence 3 (UNCHK), mené en équipe de six de mai à juillet 2026 : réaliser une messagerie web de type WhatsApp.",
     role: todo("senegram", "role", "Préciser ma part dans l'équipe de six (front, back, temps réel, appels…)."),
-    stack: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.IO", "MySQL 8", "WebRTC", "JWT"],
+    stack: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.IO", "PostgreSQL", "WebRTC", "JWT"],
     resultats: [
       "Échanges en temps réel avec Socket.IO",
       "Appels via WebRTC",
       "Authentification JWT et mots de passe hachés avec bcrypt",
     ],
-    captures: [capture("senegram")],
+    captures: [
+      { src: "/projets/senegram/conversation.webp", legende: "Conversation en temps réel, au moment où l'autre personne écrit" },
+      { src: "/projets/senegram/groupe.webp", legende: "Discussion de groupe" },
+      { src: "/projets/senegram/appel-video.webp", legende: "Appel vidéo entre deux navigateurs (caméras de démonstration)" },
+      { src: "/projets/senegram/appel-entrant.webp", legende: "Appel vidéo entrant : répondre ou refuser" },
+      { src: "/projets/senegram/connexion.webp", legende: "Page de connexion" },
+    ],
     liens: {
       github: "https://github.com/realtidiane/senegram",
+      article: "https://tidiane-blog.vercel.app/articles/senegram-messagerie-temps-reel/",
       // demo : senegram.deadsec.tech est hors ligne depuis la fin du VPS.
       video: todo("senegram", "video", "Optionnel : vidéo de démo (YouTube ou Loom)."),
     },
@@ -320,6 +338,7 @@ export const projectLinks = (project: Project) =>
     { key: "demo", label: "Démo", href: project.liens.demo },
     { key: "video", label: "Vidéo", href: project.liens.video },
     { key: "rapport", label: "Rapport", href: project.liens.rapport },
+    { key: "article", label: "Article", href: project.liens.article },
   ].filter((link): link is { key: string; label: string; href: string } =>
     Boolean(link.href && link.href.trim())
   );
