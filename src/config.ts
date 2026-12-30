@@ -62,7 +62,9 @@ export const config = {
         // Message pre-rempli dans la discussion WhatsApp.
         whatsappMessage:
             "Bonjour Tidiane, je vous contacte depuis votre portfolio.",
-        website: "https://tidiane-portfolio.vercel.app"
+        website: "https://tidiane-portfolio.vercel.app",
+        // Adresse du blog. Vide : le lien "Blog" n'apparait pas dans le menu.
+        blog: ""
     },
     // "Ce que je fais" : trois domaines, sans liste d'outils (ils sont dans
     // la section "Outils utilises").
