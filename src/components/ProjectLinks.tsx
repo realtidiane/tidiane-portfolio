@@ -1,5 +1,5 @@
 import { FaGithub } from "react-icons/fa6";
-import { MdOpenInNew, MdPlayCircleOutline, MdDescription } from "react-icons/md";
+import { MdOpenInNew, MdPlayCircleOutline, MdDescription, MdArticle } from "react-icons/md";
 import { Project, projectLinks } from "../data/projects";
 import "./styles/ProjectLinks.css";
 
@@ -8,10 +8,11 @@ const ICONS: Record<string, JSX.Element> = {
   demo: <MdOpenInNew aria-hidden="true" />,
   video: <MdPlayCircleOutline aria-hidden="true" />,
   rapport: <MdDescription aria-hidden="true" />,
+  article: <MdArticle aria-hidden="true" />,
 };
 
 /**
- * Boutons GitHub / Demo / Video / Rapport : seuls ceux dont le lien existe
+ * Boutons GitHub / Demo / Video / Rapport / Article : seuls ceux dont le lien existe
  * sont affiches. Jamais de lien mort.
  */
 const ProjectLinks = ({ project, compact = false }: { project: Project; compact?: boolean }) => {
