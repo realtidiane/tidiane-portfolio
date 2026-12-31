@@ -105,65 +105,65 @@ export class TextSplitter {
   }
 
   private splitLines(element: Element, linesClass: string) {
-    // Use requestAnimationFrame to ensure layout is complete
-    requestAnimationFrame(() => {
-      const items = element.querySelectorAll(".split-word, .split-char");
-      if (items.length === 0) return;
+    // Mesure immediate, avant l'animation, et avec offsetTop qui ignore les
+    // decalages de GSAP : mesurees une image plus tard, les premieres lettres
+    // avaient deja bouge et chacune etait prise pour une ligne.
+    const items = element.querySelectorAll(".split-word, .split-char");
+    if (items.length === 0) return;
 
-      let currentLine: Element[] = [];
-      let lines: Element[][] = [];
-      let currentTop = 0;
+    let currentLine: Element[] = [];
+    const lines: Element[][] = [];
+    let currentTop: number | null = null;
 
-      items.forEach((item) => {
-        const rect = item.getBoundingClientRect();
-        if (currentTop === 0) {
-          currentTop = rect.top;
-        }
-
-        if (Math.abs(rect.top - currentTop) > 5) {
-          // New line
-          if (currentLine.length > 0) {
-            lines.push([...currentLine]);
-          }
-          currentLine = [item];
-          currentTop = rect.top;
-        } else {
-          currentLine.push(item);
-        }
-      });
-
-      if (currentLine.length > 0) {
-        lines.push(currentLine);
+    items.forEach((item) => {
+      const top = (item as HTMLElement).offsetTop;
+      if (currentTop === null) {
+        currentTop = top;
       }
 
-      // Wrap lines
-      lines.forEach((line) => {
-        if (line.length === 0) return;
-        const lineWrapper = document.createElement("span");
-        lineWrapper.className = linesClass;
-        lineWrapper.style.display = "block";
-        const firstItem = line[0];
-        firstItem.parentNode?.insertBefore(lineWrapper, firstItem);
-        line.forEach((item, index) => {
-          // L'espace qui suit le mot est deplace avec lui : sans cela, le texte
-          // copie (ou lu par Google) collait les mots entre eux.
-          const next = item.nextSibling;
-          if (item.parentNode === lineWrapper.parentNode) {
-            lineWrapper.appendChild(item);
-            if (
-              index < line.length - 1 &&
-              next &&
-              next.nodeType === Node.TEXT_NODE &&
-              !(next.textContent || "").trim()
-            ) {
-              lineWrapper.appendChild(next);
-            }
-          }
-        });
-      });
-
-      this.lines.push(...Array.from(element.querySelectorAll(`.${linesClass}`)));
+      if (Math.abs(top - currentTop) > 5) {
+        // New line
+        if (currentLine.length > 0) {
+          lines.push([...currentLine]);
+        }
+        currentLine = [item];
+        currentTop = top;
+      } else {
+        currentLine.push(item);
+      }
     });
+
+    if (currentLine.length > 0) {
+      lines.push(currentLine);
+    }
+
+    // Wrap lines
+    lines.forEach((line) => {
+      if (line.length === 0) return;
+      const lineWrapper = document.createElement("span");
+      lineWrapper.className = linesClass;
+      lineWrapper.style.display = "block";
+      const firstItem = line[0];
+      firstItem.parentNode?.insertBefore(lineWrapper, firstItem);
+      line.forEach((item, index) => {
+        // L'espace qui suit le mot est deplace avec lui : sans cela, le texte
+        // copie (ou lu par Google) collait les mots entre eux.
+        const next = item.nextSibling;
+        if (item.parentNode === lineWrapper.parentNode) {
+          lineWrapper.appendChild(item);
+          if (
+            index < line.length - 1 &&
+            next &&
+            next.nodeType === Node.TEXT_NODE &&
+            !(next.textContent || "").trim()
+          ) {
+            lineWrapper.appendChild(next);
+          }
+        }
+      });
+    });
+
+    this.lines.push(...Array.from(element.querySelectorAll(`.${linesClass}`)));
   }
 
   revert() {
