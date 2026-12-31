@@ -19,19 +19,19 @@ export default function setSplitText() {
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
 
   const TriggerStart = window.innerWidth <= 1024 ? "top 60%" : "20% 60%";
-  const ToggleAction = "play pause resume reverse";
+  // Le texte apparait une fois et reste : en pause ou a l'envers pendant un
+  // defilement rapide, des mots restaient invisibles ou decales.
+  const ToggleAction = "play none none none";
 
   paras.forEach((para: ParaElement) => {
     para.classList.add("visible");
-    if (para.anim) {
-      para.anim.progress(1).kill();
-      para.split?.revert();
-    }
+    // Deja anime : rien a refaire quand la fenetre change de taille. Refaire
+    // l'animation laissait parfois le texte invisible jusqu'au defilement.
+    if (para.anim) return;
 
-    para.split = new TextSplitter(para, {
-      type: "lines,words",
-      linesClass: "split-line",
-    });
+    // Mots seulement : le navigateur coupe lui-meme les lignes, qui restent
+    // justes quand la police arrive ou que la fenetre change de taille.
+    para.split = new TextSplitter(para, { type: "words" });
 
     para.anim = gsap.fromTo(
       para.split.words,
@@ -51,10 +51,7 @@ export default function setSplitText() {
     );
   });
   titles.forEach((title: ParaElement) => {
-    if (title.anim) {
-      title.anim.progress(1).kill();
-      title.split?.revert();
-    }
+    if (title.anim) return;
     title.split = new TextSplitter(title, {
       type: "chars,lines",
       linesClass: "split-line",
@@ -77,6 +74,4 @@ export default function setSplitText() {
       }
     );
   });
-
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
 }
